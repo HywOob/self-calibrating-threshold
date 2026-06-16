@@ -1,0 +1,48 @@
+{
+  "verdict": "GO",
+  "overall_champ_median_orr": 0.716661152654045,
+  "overall_champ_worst_orr": 0.026054172340883027,
+  "overall_ceiling_median_orr": 0.9458675641535746,
+  "per_detector": [
+    {
+      "detector": "IForest",
+      "champ": "quantile_99",
+      "champ_mean": 0.74161242249165,
+      "champ_median": 0.8128535838454081,
+      "champ_worst": 0.16906082260880811,
+      "ceil_median": 0.9458675641535746,
+      "ceil_worst": 0.5515801644398767,
+      "n": 20,
+      "of1": 0.39403597694054776
+    },
+    {
+      "detector": "LOF",
+      "champ": "POT_q1e-3",
+      "champ_mean": 0.44832319109811053,
+      "champ_median": 0.34521775015830514,
+      "champ_worst": 0.026054172340883027,
+      "ceil_median": 0.6267426501022637,
+      "ceil_worst": 0.02609906752584722,
+      "n": 16,
+      "of1": 0.4980425839383006
+    },
+    {
+      "detector": "OCSVM",
+      "champ": "quantile_99",
+      "champ_mean": 0.6769860295926875,
+      "champ_median": 0.716661152654045,
+      "champ_worst": 0.09839397988308612,
+      "ceil_median": 0.9592957104674682,
+      "ceil_worst": 0.23675034926836575,
+      "n": 22,
+      "of1": 0.4338305771292058
+    }
+  ],
+  "n_cells": 84,
+  "n_entities": 28,
+  "detectors": [
+    "IForest",
+    "LOF",
+    "OCSVM"
+  ]
+}

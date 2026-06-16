@@ -1,0 +1,27 @@
+# ===== SCT .gitignore =====
+# 双机协作约定：大/二进制产物不进普通 git，放 artifacts/ 手动同步（见 README「双机同步约定」）。
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.ipynb_checkpoints/
+
+# 大产物 / 可再生二进制（深度模型 checkpoint、分数 dump 等）—— 手动两机同步
+artifacts/*
+!artifacts/README.md
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.pkl
+
+# 日志 / 临时
+*.log
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db

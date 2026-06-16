@@ -1,0 +1,31 @@
+{
+  "dataset": "SMD",
+  "entity": "machine-2-4",
+  "detector": "IForest",
+  "window": 1,
+  "stride": 1,
+  "score_alignment": "point-level i<->i 1:1 (window=1)",
+  "score_orientation": "higher=more_anomalous",
+  "normalization": "feature zscore by TRAIN stats; detector decision scores NOT re-znormed (train/test same scale)",
+  "detector_params": {
+    "n_estimators": 100,
+    "random_state": 42
+  },
+  "fit_subsample_train_cap": 20000,
+  "n_fit": 20000,
+  "seed": 42,
+  "n_train": 23689,
+  "n_test": 23689,
+  "anom_ratio_pi": 0.07150998353666259,
+  "n_anom": 1694,
+  "data_root": "D:\\科研\\华为2012团队\\其他传感器数据合成\\code\\OmniAnomaly\\ServerMachineDataset",
+  "S_normal_range": [
+    0.36539584398269653,
+    0.6975192427635193
+  ],
+  "S_test_range": [
+    0.3686652183532715,
+    0.7340189218521118
+  ],
+  "ref_bestF1_classic_results_md": null
+}

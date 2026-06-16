@@ -1,0 +1,60 @@
+# reading-list：待读清单
+
+链接均经联网检索确认（2026-06-16）。优先级：**P0=核心动机/直接对手，必读**；**P1=方法/指标，重要**；**P2=背景/综述，选读**。关系解读见 [../docs/related-work.md](../docs/related-work.md)。
+
+## P0 — 核心动机与直接对手
+
+- **Wu & Keogh (TKDE 2021)** — *Current Time Series Anomaly Detection Benchmarks are Flawed and are Creating the Illusion of Progress*
+  - arXiv: https://arxiv.org/abs/2009.13807 ｜ 也发表于 IEEE TKDE 2021
+  - 为什么读：SCT 的**核心动机**——Best-F1 预言机正是"假象"之一。提出 UCR Anomaly Archive。
+
+- **Siffer et al. (KDD 2017)** — *Anomaly Detection in Streams with Extreme Value Theory*（SPOT / DSPOT）
+  - 官方（无 arXiv）: https://dl.acm.org/doi/10.1145/3097983.3098144 ｜ 开放获取 HAL: https://hal.science/hal-01640325
+  - 为什么读：POT 取阈值，**主要竞争对手**。
+
+- **Hundman et al. (KDD 2018)** — *Detecting Spacecraft Anomalies Using LSTMs and Nonparametric Dynamic Thresholding*
+  - arXiv: https://arxiv.org/abs/1802.04431 ｜ 代码 telemanom（即 SMAP/MSL 数据来源）
+  - 为什么读：NASA **动态阈值**，强工程基线 / 对手。
+
+- **GenIAS (arXiv 2025/2026, 2502.08262)** — *GenIAS: Generator for Instantiating Anomalies in Time Series*
+  - arXiv: https://arxiv.org/abs/2502.08262
+  - 为什么读：SCT 的**默认标定源**；本项目建在其复现之上。重点看合成异常生成 + **ARP/EDI** 指标定义。
+
+## P1 — 评估指标与方法
+
+- **Kim et al. (AAAI 2022)** — *Towards a Rigorous Evaluation of Time-Series Anomaly Detection*
+  - arXiv: https://arxiv.org/abs/2109.05257 ｜ AAAI: https://ojs.aaai.org/index.php/AAAI/article/view/20680
+  - 为什么读：**point-adjustment 批评**——决定主表用 no-PA。
+
+- **Ghorbani et al. (KDD 2024)** — *PATE: Proximity-Aware Time series anomaly Evaluation*
+  - arXiv: https://arxiv.org/abs/2405.12096
+  - 为什么读：SCT 主推的**阈值无关不变量**指标。
+
+- **Paparrizos et al. (VLDB 2022)** — *Volume Under the Surface (VUS)*
+  - 官方: https://dl.acm.org/doi/abs/10.14778/3551793.3551830 ｜ PDF: https://www.vldb.org/pvldb/vol15/p2774-paparrizos.pdf
+  - 为什么读：**阈值无关**精度度量，作不变量候选。
+
+- **Huet et al. (KDD 2022)** — *Local Evaluation of Time Series Anomaly Detection Algorithms*（Affiliation metrics）
+  - arXiv: https://arxiv.org/abs/2206.13167
+  - 为什么读：affiliation precision/recall，补充评估视角。
+
+- **Darban et al. (Pattern Recognition 2025)** — *CARLA: Self-supervised Contrastive Representation Learning for Time Series Anomaly Detection*
+  - arXiv: https://arxiv.org/abs/2308.09296 ｜ 期刊 vol 157, 110874, DOI 10.1016/j.patcog.2024.110874
+  - 为什么读：本项目的**基础检测器**；理解其分数怎么来（见 [../references-genias/genias-overview.md](../references-genias/genias-overview.md)）。
+
+## P2 — 综述（背景）
+
+- **Schmidl, Wenig & Papenbrock (VLDB 2022)** — *Anomaly Detection in Time Series: A Comprehensive Evaluation*（TimeEval）
+  - PDF: https://www.vldb.org/pvldb/vol15/p1779-wenig.pdf ｜ 项目页: https://timeeval.github.io/evaluation-paper/
+  - 注：PVLDB 文件名按第一作者 Wenig 命名（用户清单写作 "Schmidl et al."，同一篇）。
+
+- **Zamanzadeh Darban et al. (ACM CSUR 2024)** — *Deep Learning for Time Series Anomaly Detection: A Survey*
+  - arXiv: https://arxiv.org/abs/2211.05244 ｜ DOI 10.1145/3691338
+  - 为什么读：深度 TSAD 全景；GenIAS/CARLA 同一作者群。
+
+---
+
+### 检索备注
+- 所有 arXiv 链接均为检索结果中直接出现的 abs 页，未凭记忆杜撰 id。
+- 仅 Siffer(SPOT)、Paparrizos(VUS)、Schmidl/Wenig 综述**无 arXiv 版本**，给的是官方/开放获取链接。
+- GenIAS arXiv 标题大小写为 "...in time Series"（arXiv 原文如此）；作者含 Qizhou Wang（复现项目 README 记录了 "Mike Wang" vs "Qizhou Wang" 的署名不一致，见其 Citations 注）。

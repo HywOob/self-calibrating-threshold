@@ -1,0 +1,32 @@
+{
+  "dataset": "SMD",
+  "entity": "machine-3-11",
+  "detector": "OCSVM",
+  "window": 1,
+  "stride": 1,
+  "score_alignment": "point-level i<->i 1:1 (window=1)",
+  "score_orientation": "higher=more_anomalous",
+  "normalization": "feature zscore by TRAIN stats; detector decision scores NOT re-znormed (train/test same scale)",
+  "detector_params": {
+    "kernel": "rbf",
+    "gamma": "scale",
+    "nu": 0.5
+  },
+  "fit_subsample_train_cap": 20000,
+  "n_fit": 20000,
+  "seed": 42,
+  "n_train": 28695,
+  "n_test": 28696,
+  "anom_ratio_pi": 0.006899916364650125,
+  "n_anom": 198,
+  "data_root": "D:\\科研\\华为2012团队\\其他传感器数据合成\\code\\OmniAnomaly\\ServerMachineDataset",
+  "S_normal_range": [
+    -801.7695922851562,
+    2831.27978515625
+  ],
+  "S_test_range": [
+    -286.2846984863281,
+    2831.27978515625
+  ],
+  "ref_bestF1_classic_results_md": null
+}
