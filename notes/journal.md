@@ -42,3 +42,26 @@
 - **环境**：用 `D:/Anaconda/envs/S2A/python.exe`（numpy1.26.4/scipy1.15.3/sklearn1.7.2；base env 的 scipy/sklearn 因 numpy2.0.2 冲突损坏）。
 - **下一步**：写 PLAN.md（本阶段产物）；然后 dump_scores.py / oracle_gap.py（阶段B）。
 - **关联**：[../docs/method.md](../docs/method.md) 工程现实、[../docs/risks-and-milestones.md](../docs/risks-and-milestones.md) R5/里程碑①、experiments/m1_oracle_gap/PLAN.md。
+
+### 2026-06-17 — 里程碑① 阶段B/C（跑完 + go/no-go）+ 双机协作脚手架
+
+- **做了什么**：
+  - 实现并自验 `dump_scores.py`（dump S_normal/S_test/y_test+meta，同尺度原始分数）、`oracle_gap.py`（全部 θ 法过同一 `f1_at_threshold`，oracle 与 sklearn 交叉核对，不变量自检）、`make_table.py`（聚合 + 诚实分析 + 自动 go/no-go）。
+  - 本地跑通 **SMD 28 实体 × 3 检测器 = 84 个 (检测器,实体)**（经典检测器属本地范畴；OCSVM ~38s/实体，全程 ~20min）。产物 `experiments/m1_oracle_gap/{scores,results,oracle_gap_table.md}`。
+- **不变量（管线没串味）**：AUROC/AUPR 跨所有取阈值方法**逐位恒等 ✓**；oracle 经共用管线复现 best-F1（容差1e-6）**全过 ✓**。**红线③未触发。** 旁注：4 个 LOF 实体 AUROC<0.5（弱/反向检测器，R3），已用 AUROC≥0.7 子集稳健化处理，非管线问题。
+- **关键数字（go/no-go）**：
+  - **可部署单一固定规则**（一条规则打全 benchmark，AUROC≥0.7 子集）：IForest=quantile_99 median-ORR=0.813、OCSVM=quantile_99=0.717、LOF=POT_q1e-3=0.345；**跨检测器 median-ORR≈0.717，worst-case≈0.026**。
+  - **事后挑最好**（偷看 π 的 ceiling）：median≈0.946。**0.72→0.95 的差 = SCT 的价值空间。**
+  - ORR–π 关系（表 §4）：best-fixed-rule 随 π 明显漂移（高 π 偏 quantile_90，低 π 偏 quantile_99.9/POT）→ 固定分位不可跨 π 部署。
+- **结论：GO（进里程碑②）**。判据：可部署 median-ORR<0.90 且 worst-case<0.70 → gap 大、简单法不稳。n=84，非单点。
+- **双机协作脚手架**：`.gitignore`（artifacts/+*.npy 等忽略，手动同步）、`artifacts/README.md`、`README.md` 双机约定；`git init`(main) + 首个 commit `78c6cfa` + `git remote add origin git@github.com:HywOob/...`。**首次 push 前停下（红线⑤）：远端为空仓，首推将是干净的 `git push -u origin main`，无冲突风险，待 user 确认。**
+- **⏸ 待服务器执行：CARLA 分数 dump**（`server_tasks/carla_dump/`：`sct_carla_score_hook.py` 捕获 + `dump_carla_scores.py` 编排 + `RUN_ON_SERVER.md`）。在 GPU 服务器复现 GenIAS+CARLA（或 stock），捕获 CARLA 逐窗口 S_normal/S_test，产物落 `artifacts/carla/<entity>/`，scp 回本地后用 `oracle_gap.py --detectors CARLA_*` 跑同一套分析。**未本地验证**（无 GPU），服务器侧按 RUN_ON_SERVER §4 verify。
+- **ASSUMPTIONS（本里程碑做出的不确定决策）**：
+  1. **底座用经典检测器替代 CARLA**：CARLA 0.59 分数已清理 + 本地 CPU + 重训命中红线④ → 用经典检测器（更稳健，n=84），CARLA 转服务器并行任务。
+  2. **同尺度分数**：用检测器原始 decision 分数（不逐分数 z-norm），保证 S_normal 的 θ 可搬到 S_test。best-F1/ORR 对单调变换不变。
+  3. **POT/SPOT**：S_normal 超过 Q98 的超越量拟合 GPD 反推 θ；拟合失败回退 Q(1-q)（meta 标注 fallback）。
+  4. **go/no-go 判据阈值**（median-ORR 0.90 / worst 0.70）为本里程碑自定，可由 user 调整。
+  5. **CARLA dump 的 train/test 区分**靠"train 调用 targets 全 0"（仅 SMD train=normal 成立）。
+  6. **首推策略**：远端空仓，建议 `git push -u origin main`（待确认）。
+- **下一步**：等 user 确认首推；进里程碑②（v0 + sim-to-real gap）；CARLA 服务器任务并行。
+- **关联**：experiments/m1_oracle_gap/{PLAN.md,oracle_gap_table.md}、server_tasks/carla_dump/、[../README.md](../README.md) 双机约定。

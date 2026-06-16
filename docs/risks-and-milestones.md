@@ -51,7 +51,7 @@
 
 | 里程碑 | 状态 | 备注 |
 |---|---|---|
-| ① 复现/dump/oracle-gap | 未开始（底座部分已存在：SMD 跑通、classic baseline 表已建） | 见 `.复现项目/outputs/table3_repro/`、`run_smd_genias_carla.py` |
+| ① 复现/dump/oracle-gap | **经典线已完成 → GO**（SMD 28实体×3检测器；CARLA 线⏸待服务器） | `experiments/m1_oracle_gap/oracle_gap_table.md`：可部署固定规则 median-ORR≈0.72/worst≈0.03 vs ceiling≈0.95；不变量全过 |
 | ② v0 + gap 分析 | 未开始 | |
 | ③ v1 混合 | 未开始 | |
 | ④ 多检测器 | 未开始 | |
