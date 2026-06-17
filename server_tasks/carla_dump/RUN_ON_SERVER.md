@@ -52,7 +52,18 @@ python dump_carla_scores.py --mode stock --require-gpu \
 产物：`$SCT/artifacts/carla/machine-2-3/{S_normal.npy,S_test.npy,y_test.npy,meta.json}`
 （`artifacts/` 已 gitignore，**走手动同步**，不进 git。）
 
-预计耗时：CARLA pretext+classification ~30min（单 GPU，与文档 γ-step2 同量级）。
+**步骤 3b（里程碑④ (iii) synth-prior 翻身用，可选但推荐）— dump GenIAS 合成异常的 CARLA 分数 S_syn：**
+```bash
+# 须在步骤 A(genias 模式) 之后（已存好分类 ckpt p['classification_model']）
+python dump_carla_synth_scores.py --require-gpu --repro-root "$REPRO" \
+    --genias-ckpt outputs/stage4_extended/SMD_machine-2-3_beta0.1_ep1000/ckpt_final.pt \
+    --entity machine-2-3 --out-dir "$SCT/artifacts/carla/machine-2-3"
+# 产物追加：S_syn.npy + S_syn_meta.json（同目录）。
+# ⚠ 本脚本本地未验证（无 GPU/CARLA）；若报错多在「建 dataset / 取窗口字段名 ts_org|anchor」，
+#   按 CARLA dataset API 微调。失配则 (iii) 可延后，(i)(ii) 不受影响。
+```
+
+预计耗时：CARLA pretext+classification ~30min（单 GPU，与文档 γ-step2 同量级）；synth dump（载 ckpt 推理）~分钟级。
 
 ## 4. 服务器侧 verify（脚本结尾已自动打印，请核对）
 - `S_normal/S_test/y_test` 形状非空；`y_test` 含 0/1；`π` 与文档一致（machine-2-3≈1.14%）。
@@ -65,15 +76,17 @@ python dump_carla_scores.py --mode stock --require-gpu \
 # 回传（在本地执行）
 scp -r <server>:"$SCT/artifacts/carla/machine-2-3" ./artifacts/carla/
 
-# 本地：把 CARLA 分数喂进同一套 oracle-gap（detector 名取 CARLA_genias / CARLA_stock）
-cd experiments/m1_oracle_gap
+# 本地：把 CARLA 分数喂进 **里程碑④ 同款抗漂移管线**（detector 名 CARLA_genias / CARLA_stock）
+cd experiments/m4_carla_agnostic
 mkdir -p scores/CARLA_genias
-cp -r ../../artifacts/carla/machine-2-3 scores/CARLA_genias/machine-2-3
-"D:/Anaconda/envs/S2A/python.exe" oracle_gap.py --detectors CARLA_genias --entities machine-2-3
-# （make_table.py 的 ORR–π 表目前硬编码 IForest/LOF/OCSVM；要把 CARLA 并入主表需把
-#   make_table.py 的 detector 列表改为动态/加入 CARLA_genias，本地小改即可。）
+cp -r ../../artifacts/carla/machine-2-3 scores/CARLA_genias/machine-2-3   # 含 S_normal/S_test/y_test(+S_syn)
+# 跑 m3 同款 drift_excess/drift_synthEM/naive_excess（零标签）：
+"D:/Anaconda/envs/S2A/python.exe" run_carla.py --detectors CARLA_genias --entities machine-2-3
+# 出三问报告（agnostic / 漂移更小? / synth-prior 翻身?）+ 与经典并排表：
+"D:/Anaconda/envs/S2A/python.exe" m4_analysis.py
+#   → experiments/m4_carla_agnostic/{m4_results_table.md, carla_agnostic_report.md}
 ```
-本地分析（取阈值/ORR/不变量）是 CPU 秒级，属本地范畴。
+本地分析（取阈值/估π/ORR）CPU 秒级，属本地范畴。run_carla.py 已用经典分数 `--self-test` 验证封装无失真。
 
 ## 6. 排查（hook 失配时）
 - `未捕获到 pr_evaluate 快照`：分类阶段没跑到，或 CARLA 改了 `pr_evaluate` 签名 → 看 `evaluate_utils.py`。

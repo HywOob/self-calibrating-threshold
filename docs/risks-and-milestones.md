@@ -54,7 +54,8 @@
 | ① 复现/dump/oracle-gap | **经典线已完成 → GO**（SMD 28实体×3检测器；CARLA 线⏸待服务器） | `experiments/m1_oracle_gap/oracle_gap_table.md`：可部署固定规则 median-ORR≈0.72/worst≈0.03 vs ceiling≈0.95；不变量全过 |
 | ② v0 + v1 + gap 分析 | **已完成（SMD classic）** | `experiments/m2_synthetic_calibration/`：v0/v1 未超最佳固定规则、距 ceiling 仍有差距；**决定性诊断**：已知-π 时 θ=Q_(1-π)(S_test) median-ORR=0.934≈ceiling → 唯一瓶颈=无标签 π 估计在 train/test 漂移下失真（π̂ 高估~5×）。隔离断言通过 |
 | ③ 抗漂移无标签 π 估计 | **已完成（SMD classic）→ 瓶颈实质攻克** | `experiments/m3_drift_robust_pi/`：仿射漂移校正+超额密度积分 π̂，零标签 **drift_excess median-ORR=0.721 超 champion 0.637**，π̂/π 10.2→1.64，回收 champion→ceiling 差 28%；ORR 改善由 π̂ 改善解释(corr +0.75)。未达内部上界 0.934（非仿射残差/低π/弱检测器）|
-| ④ 多检测器(含 CARLA) + 非仿射漂移 | 未开始 | CARLA 服务器线验 detector-agnostic + 看深度表示漂移；UCR/SWAN 验 π 极端(DATA-BLOCKED) |
+| ④ CARLA detector-agnostic | **本地部分完成；CARLA 三问 ⏸ 待服务器分数** | `experiments/m4_carla_agnostic/`：口径核对过(非红线②)、`run_carla.py`(封装 m3，自测逐位复现)、`m4_analysis.py`(经典锚点+三问报告就绪)、`server_tasks/carla_dump/dump_carla_synth_scores.py`(S_syn)。回传后一键出三问(agnostic/漂移更小?/synth-prior 翻身?) |
+| ⑤ 非仿射漂移 + UCR/SWAN | 未开始 | 攻 m3 残留 0.21；UCR/SWAN 验 π 极端(DATA-BLOCKED, DATA_REQUEST.md) |
 | ④ 多检测器 | 未开始 | |
 | ⑤ 理论 + 消融 | 未开始 | |
 | ⑥ 写作 | 未开始 | |

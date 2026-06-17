@@ -100,3 +100,16 @@
 - **ASSUMPTIONS/自主决策**：①漂移=全局仿射(a,b)，由 S_test 低分位无监督估（结构先验非标签）；②π̂ 主用超额密度积分（不碰合成先验，避 sim-to-real），drift_synthEM 仅作对照（果然被 sim-to-real 拖低估）；③低分位"≈正常"假设在 π≤~30% 成立，SWAN(32.6%) 需复核 p_hi（记 DATA_REQUEST）；④5 轮原型属探索非 bug 修复，每步有 y_test 诊断佐证、未硬调。
 - **隔离**：m3 全部标定函数（estimate_affine_drift/pi_excess_density/pi_synth_em/calibrate）签名禁 y_test，selfcheck 三连断言通过。**真实标签零进入选 θ/估漂移/估 π。**
 - **关联**：experiments/m3_drift_robust_pi/{PLAN.md,m3_results_table.md,drift_analysis.md,DATA_REQUEST.md}、复用 m1 oracle_gap、m2 synth + oracle_pi_testq。
+
+### 2026-06-17 — 里程碑④ 阶段A+B（本地部分；CARLA 三问待服务器分数）
+
+- **新硬约束**：本地零训练——CARLA/GenIAS/任何 GPU/长时一律上服务器；本地只对回传分数做取阈值/估π/分析 + 备服务器脚本。
+- **做了什么（本地，无需服务器）**：
+  - 写 `experiments/m4_carla_agnostic/PLAN.md`：锁口径核对、三问、对照、服务器清单。
+  - **★口径核对（红线②）：通过**。CARLA dump 产出 `S_test=1−probs[:,maj]`(=pr_evaluate 原样)、`y_test`=窗口标签、`S_normal=1−train_probs[:,maj]`，**逐窗口 i↔i 1:1、1−probs 未 z-norm**。与 m1–m3 唯一差异=粒度(窗口 vs 点)，**不破坏 ORR 同基准比**（ORR 是检测器内相对回收率，两条标尺各自在 CARLA 自身分数重算）；仅 F1/π 绝对值不跨粒度比，**比 ORR 与 π̂/π 比值**。→ 不触红线②，继续。
+  - `run_carla.py`：把 m3 `calibrate` 封装成**任意检测器**入口；**自测通过——逐位复现 m3 drift_excess/synthEM/naive 的 ORR 与 π̂（IForest/OCSVM machine-2-3、LOF machine-1-1 全 OK）**，证明封装无失真、回传即跑。隔离三连断言通过。
+  - `m4_analysis.py`：出经典锚点表（CARLA 要对照：经典合计 drift_excess median-ORR=0.721、π̂/π=1.64、champion=0.637、内部上界=0.934、median b=2.10）+ CARLA 待回传 stub；三问报告代码路径已用 pseudo-CARLA 自测跑通。
+  - 扩展 `server_tasks/carla_dump/dump_carla_synth_scores.py`（dump 真 GenIAS 合成经 CARLA 打分的 S_syn，供 synth-prior 翻身测）+ 更新 `RUN_ON_SERVER.md`（加 3b synth 步 + 改本地消费走 m4 run_carla/m4_analysis）。
+- **⏸ 待服务器执行**：①`dump_carla_scores.py`（machine-2-3 先行，再扩 2–3 实体；genias/stock）→ S_normal/S_test/y_test（问 i/ii）；②`dump_carla_synth_scores.py` → S_syn（问 iii，**本地未验证，服务器 verify**）；scp 回 `artifacts/carla/<entity>/`，本地复制到 `m4/scores/CARLA_genias/<entity>/` 后 `run_carla.py`+`m4_analysis.py` 一键出三问报告。
+- **ASSUMPTIONS/自主决策**：①CARLA 用窗口级口径（pr_evaluate 原生），ORR 跨粒度可比（已论证非红线②）；②S_syn 服务器脚本载分类 ckpt+GenIAS 生成+直接打分（最小重构 CARLA），本地不可验、标注 server-verify，失配则 (iii) 延后不阻 (i)(ii)；③CARLA 无天然 held-out 折，S_syn 从 train 窗口生成（与 eval_table2 一致），泄漏经 m2 验≈0；④本地零训练，经典分数直接复用 m1–m3。
+- **关联**：experiments/m4_carla_agnostic/{PLAN.md,run_carla.py,m4_analysis.py,m4_results_table.md}、server_tasks/carla_dump/{dump_carla_scores,dump_carla_synth_scores,sct_carla_score_hook,RUN_ON_SERVER}.*、复用 m3 drift_robust_pi。
