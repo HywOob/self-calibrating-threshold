@@ -1,0 +1,34 @@
+{
+  "detector": "OCSVM",
+  "entity": "machine-3-6",
+  "granularity": "point-level (window=1)",
+  "repro_ok": true,
+  "repro_rel_max_diff": 0.0,
+  "n_train": 28726,
+  "n_fit": 20000,
+  "n_heldout": 8726,
+  "n_syn": 5000,
+  "gen_seed": 12345,
+  "generators": {
+    "subanomaly": {
+      "frac": 0.3,
+      "ops": [
+        "spike",
+        "scale",
+        "shift"
+      ]
+    },
+    "noise": {
+      "k": 3.0
+    }
+  },
+  "S_syn_subanomaly_heldout_range": [
+    -132.1318817138672,
+    3280.989013671875
+  ],
+  "S_normal_range_m1": [
+    -552.4846801757812,
+    3280.989013671875
+  ],
+  "note": "held-out=train pts NOT in m1 fit subsample; same detector (verified) -> same scale."
+}

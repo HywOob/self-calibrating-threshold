@@ -1,0 +1,34 @@
+{
+  "detector": "LOF",
+  "entity": "machine-2-1",
+  "granularity": "point-level (window=1)",
+  "repro_ok": true,
+  "repro_rel_max_diff": 0.0,
+  "n_train": 23693,
+  "n_fit": 20000,
+  "n_heldout": 3693,
+  "n_syn": 3693,
+  "gen_seed": 12345,
+  "generators": {
+    "subanomaly": {
+      "frac": 0.3,
+      "ops": [
+        "spike",
+        "scale",
+        "shift"
+      ]
+    },
+    "noise": {
+      "k": 3.0
+    }
+  },
+  "S_syn_subanomaly_heldout_range": [
+    1.2621605396270752,
+    91.78010559082031
+  ],
+  "S_normal_range_m1": [
+    0.9521581530570984,
+    57.105247497558594
+  ],
+  "note": "held-out=train pts NOT in m1 fit subsample; same detector (verified) -> same scale."
+}

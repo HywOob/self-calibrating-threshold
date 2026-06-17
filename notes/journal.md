@@ -65,3 +65,25 @@
   6. **首推策略**：远端空仓，建议 `git push -u origin main`（待确认）。
 - **下一步**：等 user 确认首推；进里程碑②（v0 + sim-to-real gap）；CARLA 服务器任务并行。
 - **关联**：experiments/m1_oracle_gap/{PLAN.md,oracle_gap_table.md}、server_tasks/carla_dump/、[../README.md](../README.md) 双机约定。
+
+### 2026-06-17 — 里程碑② 阶段A（PLAN + 决策锁定）
+
+- **做了什么**：读 m1 PLAN/表 + method.md 对齐口径；写 `experiments/m2_synthetic_calibration/PLAN.md`，锁定：真实标签隔离纪律、held-out synthetic 造法、v0 两判据、v1 锚定混合 EM、对照与分析口径。
+- **口径对齐检查（防红线②）**：**通过**。S_syn 可与 S_normal/S_test 同尺度——用 m1 meta.json 记录的 seed/params/fit_idx **确定性重建检测器**，重打全训练集核对 ≈ m1 S_normal（容差），再对合成异常打分得 S_syn。生成器输入=检测器输入（38维 z 特征点），兼容。**不触红线②，继续阶段B。**
+- **关键 ASSUMPTION**：为产出 **S_syn 这一新产物**，m2 确定性**重拟合 classic 检测器**（本地、轻，user 已明确 classic 属本地范畴）；**m1 的 S_normal/S_test/y_test 原样复用、不改不重 dump**。重建核对=口径对齐证明。若 user 本意是"连重拟合都不许"，需告知替代方式（但 S_syn 无法不经检测器获得）。
+- **隔离设计**：标定函数签名禁含 y_test；`selfcheck()` 三连断言（inspect 签名 / 传 y_test 抛 TypeError / 无 label 全局）。
+- **生成器**：主用 `subanomaly`（中档，仿 CARLA SubAnomaly 的特征级点版），`noise`（低档）作 realism 消融；GenIAS（高档）留 CARLA 窗口级服务器线。
+- **下一步**：synth_scores.py（产 S_syn + 重建核对）→ synth_calibration.py（v0/v1 + 隔离断言）→ analysis.py。
+- **关联**：experiments/m2_synthetic_calibration/PLAN.md、复用 m1 `oracle_gap.py:{f1_at_threshold,oracle_best_f1}`。
+
+### 2026-06-17 — 里程碑② 阶段B/C（v0/v1 跑完 + 关键诊断）
+
+- **做了什么**：synth_scores（28×3，重建 **bit-exact rel_max_diff=0**）；synth_calibration（v0_intersect/v0_synF1/v1/v1_testq，84 cells，**隔离断言通过 ✓**）；analysis（sim-to-real/π准确/泄漏/π鲁棒/已知-π天花板）；make_reports。产物 `experiments/m2_synthetic_calibration/{m2_results_table.md, sim_to_real_report.md, results/, analysis/}`。
+- **关键数字（AUROC≥0.7, 58 cells, pooled median-ORR）**：quantile_99(deployable champion)=0.637、in-hindsight ceiling=0.940；**v0_synF1=0.565、v1=0.523、v1_testq=0.546、v0_intersect=0.259**。逐检测器中位：IForest v0synF1 0.553/v1 0.492（弱，q99 0.813 胜）；OCSVM v0synF1 0.692≈q99 0.717；**LOF v1 0.333 > q99 0.227**（弱检测器上 v1 反而有用）。v0_synF1 在 30/58 cell 上 > quantile_99（逐 cell 有竞争力，但 median 被 IForest 拖低）。
+- **★决定性诊断**：**已知真实 π → θ=Q_(1-π)(S_test)（用 test 自身分布、抗漂移）median-ORR=0.934 ≈ ceiling 0.940**（IForest 0.931/LOF 0.901/OCSVM 0.966）。⇒ **SCT「估π→阈值」的阈值机制正确且近 ceiling；v1 与天花板的整段差几乎全部来自 π̂ 估计误差**。
+- **根因**：SMD **train/test 概念漂移**（test 正常分数整体高于 train：P(u_test>0.5)≈0.78 而非 0.5；held-out 正常≈fit 折，排除"检测器过拟合训练折"的解释）→ 基于 S_normal 的无标签 π 估计高估 ~5×（π̂/π median≈5.0）。叠加 **点级 sim-to-real gap 显著**（mixed KS median≈0.51：合成异常"偏易"，几乎全落 u≈1，而真实异常 frac>0.99 仅 0.68，含被漏检的隐蔽异常）。
+- **泄漏消融**：held-out vs train-fold 合成的 ORR 差 ≈0（此底座无过拟合→无泄漏，held-out 做法已验证稳健）。
+- **隔离断言**：通过（签名禁 y_test / 传 y_test 抛 TypeError / 无标签全局）。**真实标签零进入选 θ。**
+- **结论**：(a) 在 SMD classic 底座上，v0/v1 **未超过**最佳固定规则、距 ceiling 仍有差距；(b) v0→v1 增量≈0（v1 被漂移拖累，边际有限）——**但这不是框架失败**：诊断锁定唯一瓶颈=无标签 π 估计的抗漂移化；(c) 推荐：①主攻抗漂移 π 估计（显式建模 P_normal 平移/用 test 低分位重标定正常基线，再 θ=Q_(1-π̂)(S_test)）；②补 UCR(0.6%)/SWAN(32.6%)（本地仅 SMD，**DATA-BLOCKED**）；③CARLA 服务器线验 detector-agnostic + 看深度表示漂移是否更小。
+- **ASSUMPTIONS/自主决策**：①为产 S_syn 重拟合 classic 检测器（bit-exact 复现核对，m1 分数不改）；②主合成先验改用 **mixed=subanomaly+noise**（subanomaly 对 IForest 偏弱，诊断后自主改，已记 PLAN/此处）；③v1 三轮迭代（raw-KDE→PIT指数超额→抗漂移约束）后定为 PIT+抗漂移，π̂ 仍受漂移限制属真实数据特性非 bug；④go/no-go 未"拍死"v1——用已知-π诊断给出精确瓶颈与路径。
+- **关联**：m2_results_table.md、sim_to_real_report.md、analysis/{oracle_pi_testq,pi_robust,sim_to_real,leakage,pi_accuracy}.json + 图。

@@ -1,0 +1,590 @@
+[
+  {
+    "det": "IForest",
+    "entity": "machine-1-1",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-1-1",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-1-1",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-1-2",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3694
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-1-2",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3694
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-1-2",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3694
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-1-3",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3702
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-1-3",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3702
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-1-3",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3702
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-1-4",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3706
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-1-4",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3706
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-1-4",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3706
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-1-5",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3705
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-1-5",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3705
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-1-5",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3705
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-1-6",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3688
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-1-6",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3688
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-1-6",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3688
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-1-7",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3697
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-1-7",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3697
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-1-7",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3697
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-1-8",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3698
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-1-8",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3698
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-1-8",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3698
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-2-1",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3693
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-2-1",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3693
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-2-1",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3693
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-2-2",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3699
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-2-2",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3699
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-2-2",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3699
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-2-3",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3688
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-2-3",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3688
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-2-3",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3688
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-2-4",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3689
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-2-4",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3689
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-2-4",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3689
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-2-5",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3688
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-2-5",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3688
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-2-5",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3688
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-2-6",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-2-6",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-2-6",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-2-7",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3696
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-2-7",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3696
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-2-7",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3696
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-2-8",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3702
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-2-8",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3702
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-2-8",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3702
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-2-9",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-2-9",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-2-9",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-3-1",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-3-1",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-3-1",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-3-10",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3692
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-3-10",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3692
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-3-10",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3692
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-3-11",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-3-11",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-3-11",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-3-2",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3702
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-3-2",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3702
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-3-2",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3702
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-3-3",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3703
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-3-3",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3703
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-3-3",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3703
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-3-4",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3687
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-3-4",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3687
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-3-4",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3687
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-3-5",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3690
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-3-5",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3690
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-3-5",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 3690
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-3-6",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-3-6",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-3-6",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-3-7",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-3-7",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-3-7",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-3-8",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-3-8",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-3-8",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "IForest",
+    "entity": "machine-3-9",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "LOF",
+    "entity": "machine-3-9",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  },
+  {
+    "det": "OCSVM",
+    "entity": "machine-3-9",
+    "repro_ok": true,
+    "rel_max_diff": 0.0,
+    "n_syn": 5000
+  }
+]

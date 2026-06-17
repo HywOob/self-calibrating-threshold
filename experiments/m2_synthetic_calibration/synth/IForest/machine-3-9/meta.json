@@ -1,0 +1,34 @@
+{
+  "detector": "IForest",
+  "entity": "machine-3-9",
+  "granularity": "point-level (window=1)",
+  "repro_ok": true,
+  "repro_rel_max_diff": 0.0,
+  "n_train": 28713,
+  "n_fit": 20000,
+  "n_heldout": 8713,
+  "n_syn": 5000,
+  "gen_seed": 12345,
+  "generators": {
+    "subanomaly": {
+      "frac": 0.3,
+      "ops": [
+        "spike",
+        "scale",
+        "shift"
+      ]
+    },
+    "noise": {
+      "k": 3.0
+    }
+  },
+  "S_syn_subanomaly_heldout_range": [
+    0.39775583148002625,
+    0.7118685245513916
+  ],
+  "S_normal_range_m1": [
+    0.36717602610588074,
+    0.6791955828666687
+  ],
+  "note": "held-out=train pts NOT in m1 fit subsample; same detector (verified) -> same scale."
+}

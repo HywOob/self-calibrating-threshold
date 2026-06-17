@@ -1,0 +1,590 @@
+[
+  {
+    "detector": "IForest",
+    "entity": "machine-1-1",
+    "auroc": 0.8183602368912366,
+    "pi": 0.09459601811861372,
+    "orr_known_pi_testq": 0.9972561247216032
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-1-1",
+    "auroc": 0.8195141020364418,
+    "pi": 0.09459601811861372,
+    "orr_known_pi_testq": 0.9631678811598591
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-1-1",
+    "auroc": 0.8908759171373009,
+    "pi": 0.09459601811861372,
+    "orr_known_pi_testq": 0.8597927580329786
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-1-2",
+    "auroc": 0.8757145940066865,
+    "pi": 0.022874989448805606,
+    "orr_known_pi_testq": 0.9263760302273681
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-1-2",
+    "auroc": 0.5561609367389457,
+    "pi": 0.022874989448805606,
+    "orr_known_pi_testq": 0.9698530947573627
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-1-2",
+    "auroc": 0.8639010409627247,
+    "pi": 0.022874989448805606,
+    "orr_known_pi_testq": 0.7529398251180955
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-1-3",
+    "auroc": 0.7157892169703681,
+    "pi": 0.034468210775007384,
+    "orr_known_pi_testq": 0.9723156545456298
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-1-3",
+    "auroc": 0.4876106155880281,
+    "pi": 0.034468210775007384,
+    "orr_known_pi_testq": 0.634799081052759
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-1-3",
+    "auroc": 0.7438404722422275,
+    "pi": 0.034468210775007384,
+    "orr_known_pi_testq": 0.5212597427285978
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-1-4",
+    "auroc": 0.7655501841620627,
+    "pi": 0.030370776563884084,
+    "orr_known_pi_testq": 0.9366712707182323
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-1-4",
+    "auroc": 0.517194712712016,
+    "pi": 0.030370776563884084,
+    "orr_known_pi_testq": 0.49583333333333324
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-1-4",
+    "auroc": 0.7876049204139538,
+    "pi": 0.030370776563884084,
+    "orr_known_pi_testq": 0.30094124133585376
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-1-5",
+    "auroc": 0.8443721935101246,
+    "pi": 0.004218341348181895,
+    "orr_known_pi_testq": 0.9349999999999999
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-1-5",
+    "auroc": 0.8821630094043887,
+    "pi": 0.004218341348181895,
+    "orr_known_pi_testq": 0.9142682926829269
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-1-5",
+    "auroc": 0.8951872405320681,
+    "pi": 0.004218341348181895,
+    "orr_known_pi_testq": 1.0
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-1-6",
+    "auroc": 0.8148601405963496,
+    "pi": 0.15652834648993202,
+    "orr_known_pi_testq": 0.7147393581772858
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-1-6",
+    "auroc": 0.8403592501333657,
+    "pi": 0.15652834648993202,
+    "orr_known_pi_testq": 0.9797642897504202
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-1-6",
+    "auroc": 0.9035172815469195,
+    "pi": 0.15652834648993202,
+    "orr_known_pi_testq": 0.9430016397880709
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-1-7",
+    "auroc": 0.7393099367866887,
+    "pi": 0.10119424399713044,
+    "orr_known_pi_testq": 0.6024692384025043
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-1-7",
+    "auroc": 0.7260101135189383,
+    "pi": 0.10119424399713044,
+    "orr_known_pi_testq": 0.21165037280440469
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-1-7",
+    "auroc": 0.7701057065058949,
+    "pi": 0.10119424399713044,
+    "orr_known_pi_testq": 0.8208625801306442
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-1-8",
+    "auroc": 0.6497669908083168,
+    "pi": 0.03219545128486434,
+    "orr_known_pi_testq": 0.93652249890782
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-1-8",
+    "auroc": 0.46765599621672205,
+    "pi": 0.03219545128486434,
+    "orr_known_pi_testq": 0.7017229805325578
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-1-8",
+    "auroc": 0.5191642731658348,
+    "pi": 0.03219545128486434,
+    "orr_known_pi_testq": 0.8275759845222493
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-2-1",
+    "auroc": 0.6540958210577283,
+    "pi": 0.049379589769561916,
+    "orr_known_pi_testq": 0.9761774868157848
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-2-1",
+    "auroc": 0.7233820866479364,
+    "pi": 0.049379589769561916,
+    "orr_known_pi_testq": 0.9819125188536955
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-2-1",
+    "auroc": 0.6881367946365282,
+    "pi": 0.049379589769561916,
+    "orr_known_pi_testq": 0.9668570148919494
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-2-2",
+    "auroc": 0.6594938231071678,
+    "pi": 0.11953586497890295,
+    "orr_known_pi_testq": 0.7436489540374237
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-2-2",
+    "auroc": 0.5677698880261457,
+    "pi": 0.11953586497890295,
+    "orr_known_pi_testq": 0.2947333429410043
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-2-2",
+    "auroc": 0.5697230747755467,
+    "pi": 0.11953586497890295,
+    "orr_known_pi_testq": 0.6346873543756298
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-2-3",
+    "auroc": 0.9033553281121527,
+    "pi": 0.011355481447085146,
+    "orr_known_pi_testq": 0.9650557620817845
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-2-3",
+    "auroc": 0.6077720881653592,
+    "pi": 0.011355481447085146,
+    "orr_known_pi_testq": 0.7404178951416486
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-2-3",
+    "auroc": 0.9071750227778499,
+    "pi": 0.011355481447085146,
+    "orr_known_pi_testq": 0.9659872665897532
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-2-4",
+    "auroc": 0.8041033394677819,
+    "pi": 0.07150998353666259,
+    "orr_known_pi_testq": 0.9779294757788132
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-2-4",
+    "auroc": 0.6663510248250581,
+    "pi": 0.07150998353666259,
+    "orr_known_pi_testq": 0.7419575675342298
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-2-4",
+    "auroc": 0.7446538643938879,
+    "pi": 0.07150998353666259,
+    "orr_known_pi_testq": 0.8126310595781423
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-2-5",
+    "auroc": 0.811333544823099,
+    "pi": 0.04136941196335852,
+    "orr_known_pi_testq": 0.816792116085978
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-2-5",
+    "auroc": 0.5991839969948083,
+    "pi": 0.04136941196335852,
+    "orr_known_pi_testq": 0.8932453416149067
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-2-5",
+    "auroc": 0.8591726646182716,
+    "pi": 0.04136941196335852,
+    "orr_known_pi_testq": 0.9328079923068703
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-2-6",
+    "auroc": 0.8566404347504543,
+    "pi": 0.014751417736492363,
+    "orr_known_pi_testq": 0.8749424758398527
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-2-6",
+    "auroc": 0.8389157356185292,
+    "pi": 0.014751417736492363,
+    "orr_known_pi_testq": 0.6502666119770304
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-2-6",
+    "auroc": 0.8531554170245058,
+    "pi": 0.014751417736492363,
+    "orr_known_pi_testq": 0.9792162884329396
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-2-7",
+    "auroc": 0.9087107048756802,
+    "pi": 0.01759790681971641,
+    "orr_known_pi_testq": 0.9368505195843323
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-2-7",
+    "auroc": 0.8387635009909509,
+    "pi": 0.01759790681971641,
+    "orr_known_pi_testq": 0.9053773930008535
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-2-7",
+    "auroc": 0.9270359046754606,
+    "pi": 0.01759790681971641,
+    "orr_known_pi_testq": 0.9870412818010577
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-2-8",
+    "auroc": 0.9859482009423096,
+    "pi": 0.006792389149052862,
+    "orr_known_pi_testq": 0.8778384038800706
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-2-8",
+    "auroc": 0.9543590917989311,
+    "pi": 0.006792389149052862,
+    "orr_known_pi_testq": 0.8975155279503105
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-2-8",
+    "auroc": 0.866726627341329,
+    "pi": 0.006792389149052862,
+    "orr_known_pi_testq": 1.0
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-2-9",
+    "auroc": 0.8157342777396918,
+    "pi": 0.061102987257154795,
+    "orr_known_pi_testq": 0.8527917364600782
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-2-9",
+    "auroc": 0.9238232610354092,
+    "pi": 0.061102987257154795,
+    "orr_known_pi_testq": 0.9712433160709023
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-2-9",
+    "auroc": 0.9582307784221235,
+    "pi": 0.061102987257154795,
+    "orr_known_pi_testq": 0.9974800339704891
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-3-1",
+    "auroc": 0.6135939381131689,
+    "pi": 0.010731707317073172,
+    "orr_known_pi_testq": 0.8476676384839649
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-3-1",
+    "auroc": 0.8410735326944119,
+    "pi": 0.010731707317073172,
+    "orr_known_pi_testq": 0.8907919612033537
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-3-1",
+    "auroc": 0.8350962796361149,
+    "pi": 0.010731707317073172,
+    "orr_known_pi_testq": 1.0
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-3-10",
+    "auroc": 0.8103102770004103,
+    "pi": 0.04419026716751783,
+    "orr_known_pi_testq": 0.8293958967068576
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-3-10",
+    "auroc": 0.7761379391845641,
+    "pi": 0.04419026716751783,
+    "orr_known_pi_testq": 0.894807778486943
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-3-10",
+    "auroc": 0.8597466795319278,
+    "pi": 0.04419026716751783,
+    "orr_known_pi_testq": 0.9211422928154063
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-3-11",
+    "auroc": 0.6560268096077626,
+    "pi": 0.006899916364650125,
+    "orr_known_pi_testq": 0.9874055415617129
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-3-11",
+    "auroc": 0.859334271907084,
+    "pi": 0.006899916364650125,
+    "orr_known_pi_testq": 0.8225806451612904
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-3-11",
+    "auroc": 0.8633269320335079,
+    "pi": 0.006899916364650125,
+    "orr_known_pi_testq": 0.9947822566007178
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-3-2",
+    "auroc": 0.6187014067987918,
+    "pi": 0.04678732649875543,
+    "orr_known_pi_testq": 0.7083806470173827
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-3-2",
+    "auroc": 0.40658986605842595,
+    "pi": 0.04678732649875543,
+    "orr_known_pi_testq": 0.1142469795303
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-3-2",
+    "auroc": 0.6280702410440686,
+    "pi": 0.04678732649875543,
+    "orr_known_pi_testq": 0.36181550375577853
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-3-3",
+    "auroc": 0.7060989562215484,
+    "pi": 0.026663291566468378,
+    "orr_known_pi_testq": 0.8231201843698404
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-3-3",
+    "auroc": 0.6821134565888789,
+    "pi": 0.026663291566468378,
+    "orr_known_pi_testq": 0.9817305438349743
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-3-3",
+    "auroc": 0.7008466640403949,
+    "pi": 0.026663291566468378,
+    "orr_known_pi_testq": 0.9678377680185999
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-3-4",
+    "auroc": 0.7074471992777972,
+    "pi": 0.04124625321906531,
+    "orr_known_pi_testq": 0.9364258543515789
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-3-4",
+    "auroc": 0.46645866826034466,
+    "pi": 0.04124625321906531,
+    "orr_known_pi_testq": 0.7106573554625586
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-3-4",
+    "auroc": 0.5560567873958825,
+    "pi": 0.04124625321906531,
+    "orr_known_pi_testq": 1.0
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-3-5",
+    "auroc": 0.6781719906083107,
+    "pi": 0.017981511966569583,
+    "orr_known_pi_testq": 0.9592136150234741
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-3-5",
+    "auroc": 0.750345629908111,
+    "pi": 0.017981511966569583,
+    "orr_known_pi_testq": 0.8863636363636364
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-3-5",
+    "auroc": 0.7345881146900026,
+    "pi": 0.017981511966569583,
+    "orr_known_pi_testq": 1.0
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-3-6",
+    "auroc": 0.9540875353570604,
+    "pi": 0.0415651326324584,
+    "orr_known_pi_testq": 0.9788448414914077
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-3-6",
+    "auroc": 0.8226407352759729,
+    "pi": 0.0415651326324584,
+    "orr_known_pi_testq": 0.79397745050887
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-3-6",
+    "auroc": 0.9301733953072059,
+    "pi": 0.0415651326324584,
+    "orr_known_pi_testq": 0.9078268939357067
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-3-7",
+    "auroc": 0.7055793686745158,
+    "pi": 0.015119317192126808,
+    "orr_known_pi_testq": 0.8911498528676921
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-3-7",
+    "auroc": 0.6525723221610721,
+    "pi": 0.015119317192126808,
+    "orr_known_pi_testq": 0.5357142857142858
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-3-7",
+    "auroc": 0.6086612830688887,
+    "pi": 0.015119317192126808,
+    "orr_known_pi_testq": 0.9709276765450058
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-3-8",
+    "auroc": 0.8989953792199473,
+    "pi": 0.04776337792642141,
+    "orr_known_pi_testq": 0.9946698086741851
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-3-8",
+    "auroc": 0.7935452220250431,
+    "pi": 0.04776337792642141,
+    "orr_known_pi_testq": 0.9845953131232232
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-3-8",
+    "auroc": 0.883053478556858,
+    "pi": 0.04776337792642141,
+    "orr_known_pi_testq": 0.9663917805767053
+  },
+  {
+    "detector": "IForest",
+    "entity": "machine-3-9",
+    "auroc": 0.612854675119043,
+    "pi": 0.010552711315432034,
+    "orr_known_pi_testq": 0.6300508429221301
+  },
+  {
+    "detector": "LOF",
+    "entity": "machine-3-9",
+    "auroc": 0.8411026424712165,
+    "pi": 0.010552711315432034,
+    "orr_known_pi_testq": 0.952351485148515
+  },
+  {
+    "detector": "OCSVM",
+    "entity": "machine-3-9",
+    "auroc": 0.8258381804389521,
+    "pi": 0.010552711315432034,
+    "orr_known_pi_testq": 1.0
+  }
+]
