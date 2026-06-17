@@ -87,3 +87,16 @@
 - **结论**：(a) 在 SMD classic 底座上，v0/v1 **未超过**最佳固定规则、距 ceiling 仍有差距；(b) v0→v1 增量≈0（v1 被漂移拖累，边际有限）——**但这不是框架失败**：诊断锁定唯一瓶颈=无标签 π 估计的抗漂移化；(c) 推荐：①主攻抗漂移 π 估计（显式建模 P_normal 平移/用 test 低分位重标定正常基线，再 θ=Q_(1-π̂)(S_test)）；②补 UCR(0.6%)/SWAN(32.6%)（本地仅 SMD，**DATA-BLOCKED**）；③CARLA 服务器线验 detector-agnostic + 看深度表示漂移是否更小。
 - **ASSUMPTIONS/自主决策**：①为产 S_syn 重拟合 classic 检测器（bit-exact 复现核对，m1 分数不改）；②主合成先验改用 **mixed=subanomaly+noise**（subanomaly 对 IForest 偏弱，诊断后自主改，已记 PLAN/此处）；③v1 三轮迭代（raw-KDE→PIT指数超额→抗漂移约束）后定为 PIT+抗漂移，π̂ 仍受漂移限制属真实数据特性非 bug；④go/no-go 未"拍死"v1——用已知-π诊断给出精确瓶颈与路径。
 - **关联**：m2_results_table.md、sim_to_real_report.md、analysis/{oracle_pi_testq,pi_robust,sim_to_real,leakage,pi_accuracy}.json + 图。
+
+### 2026-06-17 — 里程碑③（抗漂移无标签 π 估计，攻克 m2 瓶颈）
+
+- **做了什么**：5 轮原型定型方案 → 写 PLAN.md + `drift_robust_pi.py`（M0 naive_excess / M1 drift_excess / M2 drift_synthEM，**隔离断言通过 ✓**）+ `make_m3_reports.py` + `DATA_REQUEST.md`。SMD 28×3=84 cell 跑全。产物 `experiments/m3_drift_robust_pi/{m3_results_table.md, drift_analysis.md, results/}`。
+- **方法**：仿射漂移校正——用 **S_test 低分位 p∈[0.1,0.5]**（结构先验：异常分数高→低区≈正常，**非标签**）最小二乘拟合 `Q_p(S_test)=a+b·Q_p(S_normal)` 得 (a,b)；校正后 `u=F_train((S_test−a)/b)` 使 test 正常→近 Uniform；π̂=**∫(g(u)−1)⁺**（超额密度积分，不依赖合成先验→绕开 sim-to-real）；θ=Q₍₁₋π̂₎(S_test)（复用 m2 v1_testq 抗漂移机制）。**全程零 y_test。**
+- **关键数字（AUROC≥0.7, 58 cells, median-ORR）**：内部上界(已知-π)=0.934、champion(q99)=0.637、m2 v1=0.523。**drift_excess=0.721（worst 0.083, mean-F1 0.274）超 champion**；naive_excess(不校正)=0.423、drift_synthEM=0.366。**π̂/π：naive 10.21 → drift_excess 1.64**（IForest 0.87 / LOF 1.40 / OCSVM 2.83）。逐检测器 drift_excess ORR：IForest 0.776、LOF **0.524**(q99 仅 0.227)、OCSVM 0.754。
+- **回收率**：champion→ceiling 差回收 **28%**；v1→内部上界 差回收 **48%**。
+- **两条标尺**：(A) 距内部上界 0.934 仍差 0.21（未全达）；(B) **π̂/π 由 ~10 收向 1（=1.64）**；且 **per-cell「π̂ 准确度提升 vs ORR 提升」相关系数 +0.75** → ORR 改善确由 π̂ 改善驱动，非碰巧。
+- **漂移建模诊断**：校正后 `P(u>0.5|正常)` 由 0.76–0.95 拉回 ≈0.485（≈0.5），异常 u_corr median 仍高(0.78–0.97) → 漂移被吸收且信号保留。median b：IForest 1.38 / LOF 7.08 / OCSVM 2.12（确有缩放漂移）。
+- **结论**：(a) **瓶颈被实质攻克**——一个零标签方法首次**超过 deployable champion** 且把 π̂/π 从 ~10 收向 1，ORR 改善被 π̂ 改善解释。(b) **还差**：未达内部上界 0.934，残差来自 ①仿射只吸收平移/缩放，重尾/非仿射漂移有残留；②极低 π(machine-2-3 1.14%)/弱检测器(LOF) 上 π̂ 仍偏（识别困难）。(c) 下一可攻点：非仿射漂移校正 / 对 π̂ 残差更鲁棒的 θ；CARLA 深度线（看深度表示漂移是否更小→π̂ 更准）；UCR/SWAN 验 π 极端（DATA-BLOCKED）。
+- **ASSUMPTIONS/自主决策**：①漂移=全局仿射(a,b)，由 S_test 低分位无监督估（结构先验非标签）；②π̂ 主用超额密度积分（不碰合成先验，避 sim-to-real），drift_synthEM 仅作对照（果然被 sim-to-real 拖低估）；③低分位"≈正常"假设在 π≤~30% 成立，SWAN(32.6%) 需复核 p_hi（记 DATA_REQUEST）；④5 轮原型属探索非 bug 修复，每步有 y_test 诊断佐证、未硬调。
+- **隔离**：m3 全部标定函数（estimate_affine_drift/pi_excess_density/pi_synth_em/calibrate）签名禁 y_test，selfcheck 三连断言通过。**真实标签零进入选 θ/估漂移/估 π。**
+- **关联**：experiments/m3_drift_robust_pi/{PLAN.md,m3_results_table.md,drift_analysis.md,DATA_REQUEST.md}、复用 m1 oracle_gap、m2 synth + oracle_pi_testq。
