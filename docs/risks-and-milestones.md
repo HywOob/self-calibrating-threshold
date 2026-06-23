@@ -49,13 +49,14 @@
 
 ## 进度看板（粗略）
 
-| 里程碑 | 状态 | 备注 |
+| 里程碑 | 状态 | 备注（数字溯源 docs/master_results_table.md）|
 |---|---|---|
-| ① 复现/dump/oracle-gap | **经典线已完成 → GO**（SMD 28实体×3检测器；CARLA 线⏸待服务器） | `experiments/m1_oracle_gap/oracle_gap_table.md`：可部署固定规则 median-ORR≈0.72/worst≈0.03 vs ceiling≈0.95；不变量全过 |
-| ② v0 + v1 + gap 分析 | **已完成（SMD classic）** | `experiments/m2_synthetic_calibration/`：v0/v1 未超最佳固定规则、距 ceiling 仍有差距；**决定性诊断**：已知-π 时 θ=Q_(1-π)(S_test) median-ORR=0.934≈ceiling → 唯一瓶颈=无标签 π 估计在 train/test 漂移下失真（π̂ 高估~5×）。隔离断言通过 |
-| ③ 抗漂移无标签 π 估计 | **已完成（SMD classic）→ 瓶颈实质攻克** | `experiments/m3_drift_robust_pi/`：仿射漂移校正+超额密度积分 π̂，零标签 **drift_excess median-ORR=0.721 超 champion 0.637**，π̂/π 10.2→1.64，回收 champion→ceiling 差 28%；ORR 改善由 π̂ 改善解释(corr +0.75)。未达内部上界 0.934（非仿射残差/低π/弱检测器）|
-| ④ CARLA detector-agnostic | **本地部分完成；CARLA 三问 ⏸ 待服务器分数** | `experiments/m4_carla_agnostic/`：口径核对过(非红线②)、`run_carla.py`(封装 m3，自测逐位复现)、`m4_analysis.py`(经典锚点+三问报告就绪)、`server_tasks/carla_dump/dump_carla_synth_scores.py`(S_syn)。回传后一键出三问(agnostic/漂移更小?/synth-prior 翻身?) |
-| ⑤ 非仿射漂移 + UCR/SWAN | 未开始 | 攻 m3 残留 0.21；UCR/SWAN 验 π 极端(DATA-BLOCKED, DATA_REQUEST.md) |
-| ④ 多检测器 | 未开始 | |
-| ⑤ 理论 + 消融 | 未开始 | |
-| ⑥ 写作 | 未开始 | |
+| 1 oracle-gap 表 | ✅ 完成（SMD 28×3）| 可部署固定规则 median-ORR≈0.72 vs ceiling≈0.95；不变量全过；GO |
+| 2 合成标定 + 诊断 | ✅ 完成（SMD）| 决定性诊断：known-π θ=Q₍₁₋π₎(S_test) median-ORR=0.934≈ceiling → 唯一瓶颈=无标签 π̂ 漂移下失真(高估~10×) |
+| 3 抗漂移 π 估计 | ✅ 完成（SMD）→ 低-中π 攻克 | 仿射去漂移+超额密度 π̂：drift_excess **0.721>champion 0.637**，π̂/π 10.2→1.64，corr(π̂准↔ORR升)+0.75 |
+| 4 CARLA detector-agnostic | ⏸ 待服务器分数（本地脚手架就绪）| 口径核对过(非红线②)；run_carla 自测逐位复现 m3。**CARLA/SMD 经任务0 核验=R5 固有搁置** |
+| 5 UCR/SWAN π 极端 | ✅ 完成（本地经典）| known-π π-普适(SWAN 0.953)；高π drift 崩、naive 0.610>champion；**UCR 点检测器失明**；高π=open |
+| 6 π-自适应去漂移 | ✅ 完成 → 部分 | adaptive SMD 0.675>champion(λ*=1 方向对)/SWAN 0.130(λ*=0.95 错)；**无单一配置双超**；高π open |
+| 7 收尾固化叙事 | 🔄 进行中 | docs/{narrative,master_results_table,openproblem_highpi_plan}.md；汇报+看板刷新 |
+| (A) 高π open problem | ⏸ 待服务器（只备方案）| docs/openproblem_highpi_plan.md：合成先验锚上尾；需训生成器→服务器（换 MSL/SMAP 或 TranAD/USAD）|
+| CARLA/SMD 深度线 | ⛔ R5 固有搁置 | 任务0：复现逐字节忠实官方@600d4f2a、坍塌固有非 bug、pr_evaluate 一致无红线②（references-genias/carla_code_audit.md）|

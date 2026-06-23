@@ -169,3 +169,12 @@
 - **ASSUMPTIONS/自主决策**：①改用留出分位带 CV 选 λ（而非用户初拟的"λ 由 π̂ 直接定"——naive-π̂₀ 方向反了，已在 PLAN 说明）；②高π 需异常位置先验（合成生成器）才能区分上尾——接回生成器/深度线（CARLA R5 搁置→可换 work 数据集/检测器）；③诚实报告负结果（2 次主要尝试：CV-λ + shift/scale 变体均不双超），未硬凑。
 - **推荐下一步**：高π 区分需合成先验锚定上尾；或换不依赖低分位仿射的 π 估计原理。λ 机制留作低-中π 自适应组件。
 - **关联**：experiments/m6_adaptive_drift/{PLAN.md,adaptive_drift.py,m6_results_table.md,report.md}。
+
+### 2026-06-23 — 里程碑7 收尾固化叙事（全本地写作，无实验）
+
+- **做了什么**：抽各里程碑结果文件权威数字做一致性核对（里程碑6 逐位复现 1/2/3/5，**零不一致**）；产出 docs/narrative.md(论文骨架)、docs/master_results_table.md(全文唯一权威表)、docs/openproblem_highpi_plan.md(高π方案,⏸待服务器)；更新 SCT汇报_最新.md + risks-and-milestones 看板(1–6完成/7进行/高π open/CARLA R5)。
+- **权威数字（AUROC≥0.7 median-ORR）**：SMD champion 0.637 / known-π 0.934 / naive 0.423(π̂/π10.2) / drift 0.721(1.64) / adaptive 0.675(λ*1.0)；SWAN champion 0.479 / known-π 0.953 / naive 0.610(0.34) / drift 0.160(0.05) / adaptive 0.130(λ*0.95)；UCR 4/60 退化(附注)。
+- **一致性**：各里程碑表数字跨文件交叉核对一致，无需裁决。
+- **⏸ 待服务器：高π攻坚**（docs/openproblem_highpi_plan.md）——合成先验锚上尾，需训生成器，换 MSL/SMAP 或 TranAD/USAD（CARLA/SMD R5 搁置），用 pick_gpu/run_with_retry。本轮只备不跑。
+- **ASSUMPTIONS**：①叙事只固化已验证结论、高π/UCR/CARLA 诚实标 open/受限/搁置，不夸大；②master 表为全文唯一权威口径(AUROC≥0.7 median-ORR)，后续以它为准。
+- **关联**：docs/{narrative,master_results_table,openproblem_highpi_plan,risks-and-milestones}.md、SCT汇报_最新.md。
