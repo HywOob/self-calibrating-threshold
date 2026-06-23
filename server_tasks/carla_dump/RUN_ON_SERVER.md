@@ -26,6 +26,23 @@
     产物在 `outputs/stage4_extended/...`，具体实体命名以脚本为准），要么用 **`--mode stock`**（无需 GenIAS ckpt）。
   - 建议：先试 `--mode genias`（对齐文档 0.59）；ckpt 缺失/训练成本高就 `--mode stock`。
 
+## 1.5 自动选卡（8×4090，无需手动指定）
+
+服务器是 8 卡 4090。两个 dump 脚本（`dump_carla_scores.py` / `dump_carla_synth_scores.py`）已内置
+**自动选卡**：在 `import torch` 前调用 `pick_gpu.py:auto_select_gpu()`，按
+`nvidia-smi --query-gpu=index,memory.free,utilization.gpu` 选 **剩余显存最多**（并列取**利用率最低**，
+再并列取 index 最小）的一张卡 export 到 `CUDA_VISIBLE_DEVICES`，自动避开被占用的卡
+（如 machine-3-9 那次被挤的 GPU7——它 free 显存少不会被选中）。**你照常跑 §3 的命令即可，不用关心选哪张卡。**
+
+- 想**手动指定**某张卡：加 `--gpu N`（覆盖自动选卡）。
+- 已 `export CUDA_VISIBLE_DEVICES=...` 的：脚本**尊重你的设置**，不再自动选。
+- 给**不能改的脚本**（如 `.复现项目` 的 `train_stage4.py --device cuda`）选卡：先在 shell 里
+  ```bash
+  export CUDA_VISIBLE_DEVICES=$(bash "$SCT/server_tasks/carla_dump/pick_gpu.sh")
+  ```
+  之后该 shell 里所有命令都只用那张最空闲的卡。`pick_gpu.sh` 与 `pick_gpu.py` 同策略，纯靠
+  nvidia-smi，不依赖 python 环境。无 nvidia-smi/无 GPU 时打印 `0` 并以非零码退出。
+
 ## 2. 拉取代码
 ```bash
 cd /path/to/self-calibrating-threshold
@@ -34,6 +51,7 @@ git pull            # 取本地已 push 的 server_tasks/carla_dump/
 
 ## 3. 运行（在服务器）
 设 `REPRO=/abs/path/to/.复现项目`，`SCT=/abs/path/to/self-calibrating-threshold`。
+（GPU 自动选最空闲卡，见 §1.5；想锁定某卡加 `--gpu N`。`--require-gpu` 仍保留：无 GPU 直接报错退出。）
 ```bash
 cd "$SCT/server_tasks/carla_dump"
 

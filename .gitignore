@@ -22,6 +22,10 @@ artifacts/*
 *.log
 *.tmp
 
+# 官方 CARLA 只读参照（任务0 审计用，不进 git）+ 源码 zip
+references-genias/CARLA-official/
+*.zip
+
 # OS
 .DS_Store
 Thumbs.db

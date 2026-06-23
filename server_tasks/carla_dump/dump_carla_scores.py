@@ -52,6 +52,8 @@ def main() -> int:
     ap.add_argument("--out-dir", required=True, help="产物落盘目录（建议 .../artifacts/carla/<entity>）")
     ap.add_argument("--require-gpu", action="store_true",
                     help="无 GPU 直接报错退出（防止误在本地 CPU 跑）")
+    ap.add_argument("--gpu", default=None,
+                    help="手动指定 GPU index（覆盖自动选卡）；不传则自动选最空闲卡（见 pick_gpu.py）")
     args = ap.parse_args()
 
     try:
@@ -67,6 +69,11 @@ def main() -> int:
     fname = args.fname or f"{args.entity}.txt"
     out_dir = Path(args.out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    # ---- 自动选卡：在 import torch 前设 CUDA_VISIBLE_DEVICES（选最空闲卡，避开被占用的）----
+    sys.path.insert(0, str(HERE))
+    from pick_gpu import auto_select_gpu
+    auto_select_gpu(args.gpu)
 
     import torch
     if args.require_gpu and not torch.cuda.is_available():

@@ -49,6 +49,8 @@ def main() -> int:
     ap.add_argument("--out-dir", required=True, help="= artifacts/carla/<entity>/（与主 dump 同目录）")
     ap.add_argument("--n-syn", type=int, default=5000)
     ap.add_argument("--require-gpu", action="store_true")
+    ap.add_argument("--gpu", default=None,
+                    help="手动指定 GPU index（覆盖自动选卡）；不传则自动选最空闲卡（见 pick_gpu.py）")
     args = ap.parse_args()
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -59,6 +61,12 @@ def main() -> int:
     carla_root = repro / "third_party" / "CARLA"
     fname = args.fname or f"{args.entity}.txt"
     out_dir = Path(args.out_dir).resolve(); out_dir.mkdir(parents=True, exist_ok=True)
+
+    # ---- 自动选卡：在 import torch 前设 CUDA_VISIBLE_DEVICES（选最空闲卡，避开被占用的）----
+    _here = Path(__file__).resolve().parent
+    sys.path.insert(0, str(_here))
+    from pick_gpu import auto_select_gpu
+    auto_select_gpu(args.gpu)
 
     import torch
     if args.require_gpu and not torch.cuda.is_available():

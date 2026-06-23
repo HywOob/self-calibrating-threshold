@@ -10,7 +10,7 @@
 | R2 | **增益只在阈值相关指标显现** | AUROC/AUPR/PATE 持平（如预期），但只有 F1/ORR 提升 | 这其实是**预期且正面**的结果——正好坐实"Best-F1 是预言机、部署真实性被忽视"。把受众定位到**关心部署真实性**的人，而不是刷 leaderboard 的人。 |
 | R3 | **弱检测器在分数空间分不开** | 某检测器正常/异常分数分布高度重叠（AUROC≈0.5） | 老实**界定适用范围**：SCT 的前提是检测器本身有判别力；分不开时谁都救不了。把它写成"适用条件"，不强行声称通用。 |
 | R4 | **sim-to-real gap 太大，v1 精修也救不回** | `S_syn` 与 `S_real_anom` 分布差异巨大且 v1 ORR 接近 v0 | 退到"真实性旋钮"叙事：用 ARP–ORR 曲线说明"需要多真实的生成器才够"，把结论变成对生成器质量的要求（对 GenIAS 这类工作反而是利好）。 |
-| R5 | **复现底座不稳**（CARLA pretext 在 SMAP 塌缩） | 见探查记录：SMAP/E-2、P-1 pretext 表示塌缩、分类 F1=NaN | 里程碑 ① 就把它当 go/no-go：先在**可用数据集（SMD machine-2-3 best-F1≈0.59）**上跑通；SMAP 列为"已知不可复现"风险，必要时换检测器底座（呼应 R3/泛化）。 |
+| R5 | **CARLA pretext 固有坍塌/弱判别**（SMAP **及 SMD**） | SMAP/E-2、P-1 表示塌缩、F1=NaN；SMD machine-2-3 GenIAS+CARLA pretext loss=0、classification loss 焊死、effective_rank≈1.1。**任务0 已对官方逐项核验：复现 CARLA 与官方 zamanzadeh/CARLA@600d4f2a 逐字节一致（服务器仅 4 个 torch2.5/py3.13/单卡/路径兼容垫片，非逻辑改动），pr_evaluate 忠实（无红线②）** → 坍塌系**官方/数据固有、非复现 bug**（见 `references-genias/carla_code_audit.md`，结论 A）。 | **CARLA/SMD 深度线放心搁置**（无代码可修点）：detector-agnostic 主证据靠 m1–m3 三种结构迥异经典检测器；深度线若要 → 换官方 CARLA 本就 work 的数据集(MSL/SMAP 论文域)或换深度检测器(TranAD/USAD)，不在 SMD 修 CARLA。 |
 | R6 | **逐点/逐窗口口径混乱导致 ORR 不可比** | 不同方法用了不同评估粒度 | 全套方法**统一口径**（见 method.md / experiment-plan.md），在论文里显式声明；这是纪律问题不是研究风险，但必须前置约定。 |
 | R7 | **泄漏导致 ORR 虚高** | 合成异常用了参与训练的窗口 | 强制 held-out 折 + 固定 seed；泄漏消融本身作为证据展示（见 experiment-plan.md (D)）。 |
 

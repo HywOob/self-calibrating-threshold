@@ -113,3 +113,28 @@
 - **⏸ 待服务器执行**：①`dump_carla_scores.py`（machine-2-3 先行，再扩 2–3 实体；genias/stock）→ S_normal/S_test/y_test（问 i/ii）；②`dump_carla_synth_scores.py` → S_syn（问 iii，**本地未验证，服务器 verify**）；scp 回 `artifacts/carla/<entity>/`，本地复制到 `m4/scores/CARLA_genias/<entity>/` 后 `run_carla.py`+`m4_analysis.py` 一键出三问报告。
 - **ASSUMPTIONS/自主决策**：①CARLA 用窗口级口径（pr_evaluate 原生），ORR 跨粒度可比（已论证非红线②）；②S_syn 服务器脚本载分类 ckpt+GenIAS 生成+直接打分（最小重构 CARLA），本地不可验、标注 server-verify，失配则 (iii) 延后不阻 (i)(ii)；③CARLA 无天然 held-out 折，S_syn 从 train 窗口生成（与 eval_table2 一致），泄漏经 m2 验≈0；④本地零训练，经典分数直接复用 m1–m3。
 - **关联**：experiments/m4_carla_agnostic/{PLAN.md,run_carla.py,m4_analysis.py,m4_results_table.md}、server_tasks/carla_dump/{dump_carla_scores,dump_carla_synth_scores,sct_carla_score_hook,RUN_ON_SERVER}.*、复用 m3 drift_robust_pi。
+
+### 2026-06-22 — 方向复述（写导师汇报前的对齐）+ 进展报告
+
+- **方向复述（确认与文件一致后再动手）**：SCT = 用 GenIAS 风格的合成异常，在**零真实标签**下自动标定 TSAD 检测器的判定阈值 θ，替掉"偷看测试标签"的 Best-F1 预言机，并做成**检测器无关**的即插即用模块。当前事实状态：里程碑① oracle-gap 表给出 GO（可部署固定规则 median-ORR 远低于偷看 π 的 ceiling≈0.94，gap 大）；里程碑② 用**控制实验**证明阈值机制近最优（已知真 π 时 θ=Q₍₁₋π₎(S_test) median-ORR=0.934≈ceiling 0.940），并把唯一瓶颈精确锁定为"漂移下无标签估 π 高估≈5×"；里程碑③ 用零标签仿射去漂移 + 超额密度估 π̂，**首次让一个零标签方法 drift_excess median-ORR=0.721 越过 deployable champion 0.637**，π̂/π 从 10.21 收到 1.64，且 per-cell「π̂ 准↔ORR 升」相关 +0.75（改善可归因）；里程碑④ 正把方法迁到 CARLA 深度线（本地脚手架就绪，三问待服务器分数）。上述数字逐条来自 m1–m4 结果表与 docs，与基准事实一致。
+- **做了什么（本地纯文档）**：通读 docs/* + m1–m4 全部结果表/报告 + journal + genias-overview + DATA_REQUEST + 复现项目 table3 baseline 表；写 `SCT汇报_20260622.md`（导师汇报，1–2 页叙事 + 汇总表 + 5 分钟口头提纲），所有数字引自文件，找不到的标「待补」。
+- **下一步**：顺手给服务器 dump 脚本加 GPU 自动选卡（pick_gpu.sh + RUN_ON_SERVER 说明）；继续本地可做项（SMAP baseline 本地准备、m4 本地侧就绪）。
+- **关联**：[../SCT汇报_20260622.md](../SCT汇报_20260622.md)、experiments/m1–m4、复现项目 outputs/table3_repro/results.md。
+
+- **GPU 自动选卡（已完成，本地零训练，仅改脚本）**：新增 `server_tasks/carla_dump/pick_gpu.py`（在 import torch 前按 `nvidia-smi --query-gpu=index,memory.free,utilization.gpu` 选剩余显存最多→并列利用率最低→并列 index 最小的卡，export `CUDA_VISIBLE_DEVICES`，自动避开被占用的卡如曾被挤的 GPU7）+ `pick_gpu.sh`（同策略 shell 版，供 `.复现项目` train_stage4.py 等不能改的脚本 `export CUDA_VISIBLE_DEVICES=$(bash pick_gpu.sh)`）。两个 dump 脚本（dump_carla_scores.py / dump_carla_synth_scores.py）已在 import torch 前接入 `auto_select_gpu(args.gpu)` 并加 `--gpu N` 手动覆盖；已设 CUDA_VISIBLE_DEVICES 则尊重不覆盖。RUN_ON_SERVER.md 加 §1.5 说明。**自测**：py_compile 三脚本通过、`--gpu` 入两个 argparse、pick_freest 并列取舍正确、CLI 仅向 stdout 打 index（诊断走 stderr，`$(python pick_gpu.py)` 可直接用）。用户以后照常跑命令即自动选卡。
+- **本地数据核查（确认 DATA-BLOCKED 仍成立）**：`code/KDD2023-DCdetector/dataset/` 仅 SMD；`.复现项目/outputs/table2_repro/{SMAP,UCR,SWAN}` 是 table2 的**逐实体 ARP/EDI 结果**（非 raw train/test/test_label），不可直接喂 m1–m3 经典管线；全盘无 SMAP/UCR/SWAN raw npy。⇒ UCR/SWAN/SMAP 经典线与 SMAP baseline 仍需先拿到 raw 数据（本地下载或服务器），m4 本地侧已就绪、待 CARLA 分数。本地无进一步可做的数据准备，未触红线、未去服务器。
+
+### 2026-06-23 — 任务0：CARLA 复现 vs 官方代码核验（结论 A，纯本地）
+
+- **做了什么**：解压官方 `CARLA-main.zip`(github.com/zamanzadeh/CARLA, main) → `references-genias/CARLA-official/`(gitignore)；对比"复现 CARLA(本地+服务器) vs 官方"。产物 `references-genias/carla_code_audit.md`。
+- **关键发现**：
+  - 复现 CARLA 是官方仓库的 **git submodule，pin=600d4f2a**（remote=官方）。
+  - **本地** `.复现项目/third_party/CARLA` 干净；CR/空白归一化全树 diff（所有 .py/.yml）**真实差异=0 → 与官方逐字节一致**。
+  - **服务器** 同 pin 但有 4 个改动文件——`mypath.py`(数据路径加 env-var 回退)、`collate.py`(torch._six→(str,bytes))、`common_config.py`(torchvision 缺失→纯py _LocalCompose, ts 路径行为等价)、`carla_classification.py`(单卡 DataParallel 守卫)——**全是 torch2.5/py3.13/单卡/路径 兼容垫片，非逻辑/损失/注入/模型改动**。
+  - **pretext 全链路(carla_pretext/losses/SMD.py/custom_dataset/augment/models)+ pr_evaluate 本地&服务器均零改动==官方**。loss=0 发生在未改动的官方 pretext 上。
+- **六类结论**：1 losses、2 注入(SMD/custom_dataset)、3 models、4 pretext循环、5 configs(smd)、6 pr_evaluate —— **全部 == 官方、零真实差异**。**无红线②**（pr_evaluate 忠实）。
+- **总结论 = A（复现==官方）**：坍塌**不是复现 bug**，是 **GenIAS 注入合成异常对 CARLA 对比 margin 太易 → loss=0 → 表示坍塌** 的 GenIAS×官方CARLA 交互（+ 官方 CARLA 在 SMD 本就弱判别，effective_rank≈1.1）。**无 B 类可修点**。
+- **R5 更新**：从"此 repro 普遍坍塌"→"**官方 CARLA 在 SMD 上固有弱/坍塌，已逐项核验复现忠实**；CARLA/SMD 深度线坍塌系固有现象、非复现缺陷，可放心不在 SMD 深耕 CARLA"。深度线若要 → 换官方 CARLA 本就 work 的数据集(MSL/SMAP 论文域)或换深度检测器，而非修代码。
+- **本地↔服务器差异提醒**：服务器 CARLA 带 4 个兼容垫片、本地干净；行为等价但非逐字节同。已在 audit 记明。
+- **下一步建议**：detector-agnostic 主证据已由 m1–m3 三经典检测器立住；CARLA/SMD 标 R5 固有受阻。把力气转向价值更高的 **UCR/SWAN π 极端验证**（强化主线抗漂移 π 结论）——但 raw 数据仍 DATA-BLOCKED（服务器 data/raw/ 有 UCR/SWAN，但格式非经典管线直读，需 loader 适配；见 DATA_REQUEST）。待用户定方向。
+- **关联**：references-genias/carla_code_audit.md、CARLA-official/(gitignore)、m4/PLAN.md、risks-and-milestones R5。
