@@ -178,3 +178,13 @@
 - **⏸ 待服务器：高π攻坚**（docs/openproblem_highpi_plan.md）——合成先验锚上尾，需训生成器，换 MSL/SMAP 或 TranAD/USAD（CARLA/SMD R5 搁置），用 pick_gpu/run_with_retry。本轮只备不跑。
 - **ASSUMPTIONS**：①叙事只固化已验证结论、高π/UCR/CARLA 诚实标 open/受限/搁置，不夸大；②master 表为全文唯一权威口径(AUROC≥0.7 median-ORR)，后续以它为准。
 - **关联**：docs/{narrative,master_results_table,openproblem_highpi_plan,risks-and-milestones}.md、SCT汇报_最新.md。
+
+### 2026-06-23 — 里程碑8 固化核心论证+相关工作+可复现性（全本地写作/脚本，无实验）
+
+- **步骤1** docs/core_argument.md：逻辑链 + 三决定性诊断各挂数字（①known-π 0.93–0.95 排除"框架不行"；②per-cell corr +0.75 排除"碰巧/过拟合"；③SWAN known-π 0.953 但 π̂ 崩 排除"调参不足"=信息论不可辨）+ "非刷 SOTA"一句话。
+- **步骤2** docs/related_work.md + reading-list 新增 MPE/PU+conformal 段 + narrative §9：三条线（取阈值/评估争议；★PU/MPE/class-prior；conformal）。**新意一句话=漂移下的 MPE**（经典 MPE 假 train==test，TSAD 漂移使锚失真，SCT 零标签去漂移修正；高π不可辨对应 MPE irreducibility 难例）。文献引 paper/ 现有 PDF。
+- **步骤3** scripts/run_all.sh（一键重跑里程碑1–6 经典线，本地 CPU，固化 seed42/口径，支持 --dry-run，已 bash -n + dry-run 验过）+ REPRODUCE.md（环境/数据路径/预期产出数字对齐 master 表）。深度线(CARLA/高π)标服务器可选、不入一键。
+- **一致性**：所有数字溯源 master_results_table.md；无改方法/改数字。
+- **ASSUMPTIONS**：①MPE/PU 部分 arXiv 链接标"待补"（未联网逐一核），按 paper/ 文件名引；②run_all 未实际重跑（冗余+~30min；仅固化脚本，dry-run 验流程）；③SCT汇报_最新.md、paper/*.pdf 仍 gitignore（本地）。
+- **⏸ 待服务器：高π攻坚** 维持不变（docs/openproblem_highpi_plan.md）。
+- **关联**：docs/{core_argument,related_work,narrative,master_results_table}.md、literature/reading-list.md、scripts/run_all.sh、REPRODUCE.md。

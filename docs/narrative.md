@@ -45,4 +45,6 @@ drift_excess 在 **3 种结构迥异经典检测器**（IForest 树 / LOF 密度
 
 ## 9. 投稿走向（受众/故事）
 受众=关心**部署真实性**、批评 Best-F1 预言机者（呼应 Wu & Keogh / Kim et al.）。主线=标准 F1 + 零标签选 θ +
-去漂移 π̂ + 阈值无关指标作不变量 + 诚实标注高π open。相关工作梳理：见 literature/reading-list（待补 PU/MPE/conformal 对照）。
+去漂移 π̂ + 阈值无关指标作不变量 + 诚实标注高π open。**核心论证见 [core_argument.md](core_argument.md)（逻辑链+三诊断）；
+相关工作三条线见 [related_work.md](related_work.md)**——其中**新意一句话：本工作是"漂移下的 MPE"**（经典 mixture-proportion-estimation
+假 train==test，TSAD 漂移使其失真，SCT 零标签去漂移修正；高π 不可辨对应 MPE 已知难例）。

@@ -58,3 +58,19 @@
 - 所有 arXiv 链接均为检索结果中直接出现的 abs 页，未凭记忆杜撰 id。
 - 仅 Siffer(SPOT)、Paparrizos(VUS)、Schmidl/Wenig 综述**无 arXiv 版本**，给的是官方/开放获取链接。
 - GenIAS arXiv 标题大小写为 "...in time Series"（arXiv 原文如此）；作者含 Qizhou Wang（复现项目 README 记录了 "Mike Wang" vs "Qizhou Wang" 的署名不一致，见其 Citations 注）。
+
+## 新增（里程碑8 相关工作）— MPE/PU 与 conformal（PDF 多在 paper/，链接待补处标注）
+
+### ★MPE / PU / class-prior（SCT「零标签估π」的本质线；新意=漂移下的 MPE）
+- 2017_Class-Prior-Estimation-PU（paper/）— class-prior/MPE 经典；本工作 π̂ 即此问题。
+- 2018_Flexible-MPE-PU（paper/）— 灵活 MPE；对照"无漂移"假设。
+- 2016_ClassPrior-Posterior-NoisyPositives（paper/）、2018_Recovering-Classifier-Performance-PU（paper/）。
+- 2020_PU-Learning-Survey（paper/）— PU 综述（含 irreducibility/anchor 假设，呼应高π不可辨）。
+- 2023_PULSNAR（paper/）、2023_Contamination-Factor-Distribution（paper/）— 近期 MPE/污染比估计。
+- 关键差异（写入 docs/related_work.md 线2）：经典 MPE 假 train==test 同分布仅缺标签；SCT 处理 **分布移位+缺标签** 双困难。
+- 待补：为上 2–4 篇补 arXiv/会议链接。
+
+### conformal / 分布无关阈值（互补线）
+- 2021_Conformal-pvalues-Outliers（paper/）、2026_Conformal-AD-nonconform（paper/）、
+  2025_Robust-Conformal-Outlier-Contaminated（paper/）、2021_Conformal-Prediction-TimeSeries（paper/）。
+- 区别：conformal 需校准集+可交换性、控误报率，但不解"零标签 π 未知+漂移"；与 SCT 互补（SCT 估 π̂ 定位 θ，conformal 加保证）。
