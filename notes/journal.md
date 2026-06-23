@@ -188,3 +188,12 @@
 - **ASSUMPTIONS**：①MPE/PU 部分 arXiv 链接标"待补"（未联网逐一核），按 paper/ 文件名引；②run_all 未实际重跑（冗余+~30min；仅固化脚本，dry-run 验流程）；③SCT汇报_最新.md、paper/*.pdf 仍 gitignore（本地）。
 - **⏸ 待服务器：高π攻坚** 维持不变（docs/openproblem_highpi_plan.md）。
 - **关联**：docs/{core_argument,related_work,narrative,master_results_table}.md、literature/reading-list.md、scripts/run_all.sh、REPRODUCE.md。
+
+### 2026-06-23 — 收尾：abstract+limitation + 决策清单 →「本地素材完备」里程碑达成（停）
+
+- **任务1**：git untrack 全部 *.png（SCT汇报图 + m2 analysis 两图，留本地）+ .gitignore 加 *.png；仓库无二进制。
+- **任务2**：docs/abstract.md（中英双版 ≤230 词，问题/claim/机制近最优/低中π可归因/高π open/detector-agnostic）；docs/limitations.md（5 条诚实边界，各配"为何不损主结论"）。数字溯源 master 表。
+- **任务3**：docs/DECISIONS_FOR_ADVISOR.md（D1 投稿定位 / D2 高π攻坚 / D3 深度检测器扩展(性价比最高) / D4 UCR时序检测器 / D5 PA口径·算力·开源），每条 [选项·建议·成本·录用影响]。
+- **状态冻结**：本地素材完备（narrative/core_argument/related_work/abstract/limitations/master表/REPRODUCE/run_all）。**本地无显著加分项；后续=决策驱动（D2/D3 需服务器）。停下等导师决策，不再自动打磨/开新本地任务。**
+- **⏸ 待服务器：高π攻坚（D2）/ 深度检测器扩展（D3）** —— 均需机时与底座决策。
+- **关联**：docs/{abstract,limitations,DECISIONS_FOR_ADVISOR}.md。

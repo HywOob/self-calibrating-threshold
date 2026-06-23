@@ -26,9 +26,10 @@ artifacts/*
 references-genias/CARLA-official/
 *.zip
 
-# 文献 PDF（二进制，避免撑大仓库；paper/*.md 文本清单仍跟踪）+ 根级汇报
+# 文献 PDF（二进制，避免撑大仓库；paper/*.md 文本清单仍跟踪）+ 根级汇报 + 所有图片
 paper/*.pdf
 SCT汇报_*.md
+*.png
 
 # OS
 .DS_Store
