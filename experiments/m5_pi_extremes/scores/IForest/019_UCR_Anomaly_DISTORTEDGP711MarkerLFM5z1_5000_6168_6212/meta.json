@@ -1,0 +1,19 @@
+{
+  "dataset": "UCR",
+  "entity": "019_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z1_5000_6168_6212",
+  "detector": "IForest",
+  "window": 1,
+  "stride": 1,
+  "score_alignment": "point-level i<->i 1:1 (window=1)",
+  "score_orientation": "higher=more_anomalous",
+  "normalization": "feature zscore by TRAIN stats; decision scores NOT re-znormed",
+  "seed": 42,
+  "fit_subsample_train_cap": 20000,
+  "n_fit": 5000,
+  "n_train": 5000,
+  "n_test": 7000,
+  "anom_ratio_pi": 0.006285714285714286,
+  "n_anom": 44,
+  "n_dims": 1,
+  "data_root": "D:\\科研\\华为2012团队\\其他传感器数据合成\\code\\KDD2023-DCdetector\\dataset\\UCR"
+}

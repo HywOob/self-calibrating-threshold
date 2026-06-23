@@ -146,3 +146,16 @@
 - **detector-agnostic**：已由 m1–m3 三种结构迥异经典检测器（IForest 树 / LOF 密度 / OCSVM 边界）立住。
 - **CARLA/SMD 深度线 = R5 固有受阻**（任务0 核验：复现逐字节忠实官方、坍塌固有非 bug、pr_evaluate 一致无红线②）。
 - **当前转向**：里程碑⑤ = 把 m1–m3 整套（oracle-gap 基线 + drift_excess）搬到 **π 两端极端** UCR(0.6%)/SWAN(32.6%)，验抗漂移 π 估计的 π-普适性。**SWAN 高 π 是压力测试**：m3「低分位≈全正常」假设会被戳破，需替代去漂移基线（见 m5/PLAN.md）。
+
+### 2026-06-23 — 里程碑⑤ UCR/SWAN π 极端（本地经典底座，零标签）
+
+- **做了什么**：写 m5/PLAN.md + dump_scores_pi.py(DCdetector npy loader, m1 同口径) + run_m5.py(复用 oracle_gap θ法 + m3 calibrate)。UCR(20实体 UTS, π med 0.67%) + SWAN(1实体 38d, π 32.6%) 本地 CPU dump+评估。m3 calibrate 加向后兼容 drift_p_lo/p_hi（默认不变，m1–m4 结果不动）。隔离断言通过。
+- **关键数字（AUROC≥0.7, median-ORR / π̂/π）**：
+  - **known-π 内部上界 π-普适 ✓**：SWAN 0.953 / SMD 0.934 → 「估π→θ=Q₍₁₋π₎(S_test)」机制高π端不退化。
+  - **SWAN(32.6%)**：champion 0.479；**naive_excess 0.610(π̂/π0.34) 反超 champion**；**drift_excess(默认窗) 跌到 0.160(π̂/π0.05)——高π下去漂移有害**（"整体偏高"来自异常质量非协变量漂移，仿射去校正抹平异常超额，校正后正常 median-u 0.5→0.35）；drift_narrow(深窄窗) 0.368 部分回收但仍逊 naive。
+  - **SMD(参照)**：drift_excess 0.721 > naive 0.423 > champion 0.637 →低-中π 去漂移必要有效。
+  - **UCR(0.67%)**：点级 classic 检测器对其上下文/子序列异常**失明**（仅 4/60 AUROC≥0.7，连 known-π 都退化为 0=最高分点非异常）→ 极低π端**不可用此检测器类定论**（R3 检测器-异常类型不匹配，非方法问题）。
+- **结论**：(a) **框架(估π→阈值)π-普适**（known-π 两端≈0.93–0.95）；(b) **π̂ 估计器非单一配置 π-普适**——SMD 要去漂移、SWAN 要不去漂移，**没有固定设置两端全赢**，但**每端都存在一个零标签配置超 champion**（SMD drift 0.72、SWAN naive 0.61）→ 差一个 **π-自适应去漂移强度** 的粘合；(c) 极低π(UCR)需窗口/时序检测器。
+- **下一步**：①实现无标签 π-自适应去漂移强度（低π全去/高π不去），让单一方法跨 SMD+SWAN 都超 champion；②UCR 低端换时序检测器。主线 detector-agnostic(经典三检测器) 不变；CARLA/SMD 仍 R5 搁置。
+- **ASSUMPTIONS/自主决策**：①UCR/SWAN 用点级 classic 同 m1 口径（UCR 因此对上下文异常失明，已诚实标注）；②SWAN 守卫两遍自适应 p_hi 因 naive π̂₀ 低估而未触发深窄回退→暴露"高π 该少去漂移"的更本质结论；③drift_synthEM 在 UCR/SWAN 标 N/A（无 GenIAS 合成，不阻塞主线）。
+- **关联**：experiments/m5_pi_extremes/{PLAN.md,m5_results_table.md,pi_extremes_report.md}、复用 m1 oracle_gap + m3 calibrate。

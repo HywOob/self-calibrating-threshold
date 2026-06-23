@@ -1,0 +1,19 @@
+{
+  "dataset": "UCR",
+  "entity": "018_UCR_Anomaly_DISTORTEDECG4_8000_17000_17100",
+  "detector": "IForest",
+  "window": 1,
+  "stride": 1,
+  "score_alignment": "point-level i<->i 1:1 (window=1)",
+  "score_orientation": "higher=more_anomalous",
+  "normalization": "feature zscore by TRAIN stats; decision scores NOT re-znormed",
+  "seed": 42,
+  "fit_subsample_train_cap": 20000,
+  "n_fit": 8000,
+  "n_train": 8000,
+  "n_test": 22000,
+  "anom_ratio_pi": 0.004545454545454545,
+  "n_anom": 100,
+  "n_dims": 1,
+  "data_root": "D:\\科研\\华为2012团队\\其他传感器数据合成\\code\\KDD2023-DCdetector\\dataset\\UCR"
+}

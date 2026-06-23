@@ -93,19 +93,21 @@ def pi_synth_em(u_test, u_syn, max_iter=300, tol=1e-7, seed=2):
 
 
 # ============================================================ 标定（估 π → θ；★禁含 y_test）
-def calibrate(S_normal, S_test, S_syn=None, mode="drift_excess"):
-    """返回 {theta, pi_hat, a, b, mode}。θ=Q₍₁₋π̂₎(S_test)（抗漂移，复用 m2 v1_testq 机制）。无 y_test。"""
+def calibrate(S_normal, S_test, S_syn=None, mode="drift_excess", drift_p_lo=0.1, drift_p_hi=0.5):
+    """返回 {theta, pi_hat, a, b, mode}。θ=Q₍₁₋π̂₎(S_test)（抗漂移，复用 m2 v1_testq 机制）。无 y_test。
+    drift_p_lo/drift_p_hi：仿射去漂移低分位窗（默认 0.1/0.5＝m1–m4 原行为；高 π 数据集可由 m5 收窄，
+    见 m5/PLAN §2：p_hi 须 < 1−π）。"""
     F = _ecdf(S_normal)
     if mode == "naive_excess":
         a, b = 0.0, 1.0
         u = np.clip(F(S_test), 0, 1)
         pi = pi_excess_density(u)
     elif mode == "drift_excess":
-        a, b = estimate_affine_drift(S_normal, S_test)
+        a, b = estimate_affine_drift(S_normal, S_test, p_lo=drift_p_lo, p_hi=drift_p_hi)
         u = np.clip(F((np.asarray(S_test) - a) / b), 0, 1)
         pi = pi_excess_density(u)
     elif mode == "drift_synthEM":
-        a, b = estimate_affine_drift(S_normal, S_test)
+        a, b = estimate_affine_drift(S_normal, S_test, p_lo=drift_p_lo, p_hi=drift_p_hi)
         u = np.clip(F((np.asarray(S_test) - a) / b), 0, 1)
         u_syn = np.clip(F(np.asarray(S_syn)), 0, 1)        # 合成先验在 train 尺度，直接 F_train
         pi = pi_synth_em(u, u_syn)

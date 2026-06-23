@@ -1,0 +1,19 @@
+{
+  "dataset": "UCR",
+  "entity": "009_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature5_4000_4852_4900",
+  "detector": "IForest",
+  "window": 1,
+  "stride": 1,
+  "score_alignment": "point-level i<->i 1:1 (window=1)",
+  "score_orientation": "higher=more_anomalous",
+  "normalization": "feature zscore by TRAIN stats; decision scores NOT re-znormed",
+  "seed": 42,
+  "fit_subsample_train_cap": 20000,
+  "n_fit": 4000,
+  "n_train": 4000,
+  "n_test": 4184,
+  "anom_ratio_pi": 0.011472275334608031,
+  "n_anom": 48,
+  "n_dims": 1,
+  "data_root": "D:\\科研\\华为2012团队\\其他传感器数据合成\\code\\KDD2023-DCdetector\\dataset\\UCR"
+}
