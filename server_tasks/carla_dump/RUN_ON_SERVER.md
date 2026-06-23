@@ -43,6 +43,18 @@
   之后该 shell 里所有命令都只用那张最空闲的卡。`pick_gpu.sh` 与 `pick_gpu.py` 同策略，纯靠
   nvidia-smi，不依赖 python 环境。无 nvidia-smi/无 GPU 时打印 `0` 并以非零码退出。
 
+### 1.6 抗挤重试（被 OOM-killer 杀掉自动换卡重试）
+
+共享机很挤，dump 曾被 OOM-killer 杀在 ep50（rc=137，**非代码 bug**）。用 `run_with_retry.sh` 包装：
+被 SIGKILL(137)/SIGTERM(143) 中途杀掉 → **换当前最空闲卡重试**（默认 2 次）；真代码错误(rc=1/2/段错误)不重试。
+```bash
+bash server_tasks/carla_dump/run_with_retry.sh --retries 2 --log artifacts/dump_m23.log -- \
+    python server_tasks/carla_dump/dump_carla_scores.py --mode genias --require-gpu --repro-root "$REPRO" \
+    --genias-ckpt outputs/stage4_extended/machine-2-3_beta0.1_ep1000/ckpt_final.pt \
+    --entity machine-2-3 --out-dir "$SCT/artifacts/carla/machine-2-3"
+```
+包装器选卡后 export `CUDA_VISIBLE_DEVICES`，dump 脚本尊重已设值不再自动选——二者协同（包装器换卡重试、脚本跑）。
+
 ## 2. 拉取代码
 ```bash
 cd /path/to/self-calibrating-threshold
