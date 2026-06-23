@@ -138,3 +138,11 @@
 - **本地↔服务器差异提醒**：服务器 CARLA 带 4 个兼容垫片、本地干净；行为等价但非逐字节同。已在 audit 记明。
 - **下一步建议**：detector-agnostic 主证据已由 m1–m3 三经典检测器立住；CARLA/SMD 标 R5 固有受阻。把力气转向价值更高的 **UCR/SWAN π 极端验证**（强化主线抗漂移 π 结论）——但 raw 数据仍 DATA-BLOCKED（服务器 data/raw/ 有 UCR/SWAN，但格式非经典管线直读，需 loader 适配；见 DATA_REQUEST）。待用户定方向。
 - **关联**：references-genias/carla_code_audit.md、CARLA-official/(gitignore)、m4/PLAN.md、risks-and-milestones R5。
+
+### 2026-06-23 — 方向锚定 + 转里程碑⑤（UCR/SWAN π 极端）
+
+- **SCT 一句话**：用**零真实标签**自动标定异常检测阈值 θ，替掉偷看测试答案的 Best-F1 预言机。
+- **已验证**：阈值机制近最优（已知真 π 时 median-ORR≈0.934=内部上界）；瓶颈=train/test 漂移下无标签估 π 高估≈5×；里程碑③ 零标签**仿射去漂移→drift_excess median-ORR=0.721 首越 deployable champion(0.637)**，π̂/π 10.21→1.64，per-cell「π̂准↔ORR升」相关 +0.75（增益可归因）。
+- **detector-agnostic**：已由 m1–m3 三种结构迥异经典检测器（IForest 树 / LOF 密度 / OCSVM 边界）立住。
+- **CARLA/SMD 深度线 = R5 固有受阻**（任务0 核验：复现逐字节忠实官方、坍塌固有非 bug、pr_evaluate 一致无红线②）。
+- **当前转向**：里程碑⑤ = 把 m1–m3 整套（oracle-gap 基线 + drift_excess）搬到 **π 两端极端** UCR(0.6%)/SWAN(32.6%)，验抗漂移 π 估计的 π-普适性。**SWAN 高 π 是压力测试**：m3「低分位≈全正常」假设会被戳破，需替代去漂移基线（见 m5/PLAN.md）。
