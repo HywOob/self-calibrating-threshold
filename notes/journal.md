@@ -159,3 +159,13 @@
 - **下一步**：①实现无标签 π-自适应去漂移强度（低π全去/高π不去），让单一方法跨 SMD+SWAN 都超 champion；②UCR 低端换时序检测器。主线 detector-agnostic(经典三检测器) 不变；CARLA/SMD 仍 R5 搁置。
 - **ASSUMPTIONS/自主决策**：①UCR/SWAN 用点级 classic 同 m1 口径（UCR 因此对上下文异常失明，已诚实标注）；②SWAN 守卫两遍自适应 p_hi 因 naive π̂₀ 低估而未触发深窄回退→暴露"高π 该少去漂移"的更本质结论；③drift_synthEM 在 UCR/SWAN 标 N/A（无 GenIAS 合成，不阻塞主线）。
 - **关联**：experiments/m5_pi_extremes/{PLAN.md,m5_results_table.md,pi_extremes_report.md}、复用 m1 oracle_gap + m3 calibrate。
+
+### 2026-06-23 — 里程碑6 零标签 π-自适应去漂移（SMD✓ / SWAN✗，未双超）
+
+- **做了什么**：experiments/m6_adaptive_drift/（PLAN + adaptive_drift.py：λ-缩放去漂移 a_λ=λa,b_λ=1+λ(b−1) + 留出分位带[0.45,0.6]交叉验证选 λ + 隔离断言）。在 SMD(28×3)+SWAN(1×3) 评估。复用 m1–m3/m5 管线。
+- **关键数字（AUROC≥0.7 median-ORR）**：SMD champion 0.637 / adaptive 0.675(λ*=1.00) → ✓超；SWAN champion 0.479 / adaptive 0.130(λ*=0.95) → ✗（naive 0.610 才是 SWAN 赢家）。known-π 两端 0.934/0.953。
+- **根因诊断**：去漂移的尺度压缩 b 在高π 把异常压回 train 量程 → 超额密度 π̂ 崩(0.05×)；留出带[0.45,0.6]属正常区、全去也对齐 → 选择器看不到"上尾被过压"→误选 λ≈1。**"上尾是漂移正常还是异常"从无标签低分位根本不可辨**（low-π-drift 与 high-π-anomaly 同形）。变体测试：full 仅 SMD 赢、naive/shift-only 仅 SWAN 赢——无单一固定配置双超。
+- **结论**：未达成"单一 adaptive 双超 champion"。λ 机制本身可用（SMD 自动选对方向），但高π 端的无标签 π̂/区分仍是公开难点；阈值机制(known-π 0.93–0.95)无问题。
+- **ASSUMPTIONS/自主决策**：①改用留出分位带 CV 选 λ（而非用户初拟的"λ 由 π̂ 直接定"——naive-π̂₀ 方向反了，已在 PLAN 说明）；②高π 需异常位置先验（合成生成器）才能区分上尾——接回生成器/深度线（CARLA R5 搁置→可换 work 数据集/检测器）；③诚实报告负结果（2 次主要尝试：CV-λ + shift/scale 变体均不双超），未硬凑。
+- **推荐下一步**：高π 区分需合成先验锚定上尾；或换不依赖低分位仿射的 π 估计原理。λ 机制留作低-中π 自适应组件。
+- **关联**：experiments/m6_adaptive_drift/{PLAN.md,adaptive_drift.py,m6_results_table.md,report.md}。
